@@ -1,0 +1,80 @@
+[build]
+  # Base directory - all commands run from here
+  base = "cjnf-react"
+  
+  # Build command (runs from base directory)
+  command = "npm install && npm run build"
+
+  # Directory to publish (relative to base)
+  publish = "dist"
+
+# Force HTTPS redirect (must come before SPA redirect)
+[[redirects]]
+  from = "http://cjnfsolutions.online/*"
+  to = "https://cjnfsolutions.online/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.cjnfsolutions.online/*"
+  to = "https://cjnfsolutions.online/:splat"
+  status = 301
+  force = true
+
+# Redirect rules for SPA (Single Page Application)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Global security headers & CSP
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Powered-By = ""
+    Content-Security-Policy = """
+    default-src 'self';
+    base-uri 'self';
+    object-src 'none';
+    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://link.cjnfsolutions.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+    font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+    img-src 'self' data: https:;
+    frame-src 'self' https://link.cjnfsolutions.com;
+    connect-src 'self' https://api.github.com https://link.cjnfsolutions.com;
+    frame-ancestors 'none';
+    """
+
+# Cache static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache images
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Optimize for SEO and performance
+[build.processing]
+  skip_processing = false
+[build.processing.css]
+  bundle = true
+  minify = true
+[build.processing.js]
+  bundle = true
+  minify = true
+[build.processing.html]
+  pretty_urls = true
+
+# Build hooks (optional)
+[build.hooks]
+  prebuild = "echo 'Starting build...'"
+

@@ -1,54 +1,213 @@
-# Build A Portfolio Website
+CJNF SOLUTIONS — Systems & Software Consulting Platform
 
-With all of the projects you will be working on here at Lambda School, you will need somewhere to house them!  There is no better opportunity to learn and show off your skills than a beautiful portfolio website.  
+CJNF SOLUTIONS LLC is a systems-focused software and consulting organization building structured digital solutions that improve workflow clarity, productivity, and operational effectiveness.
 
-You have the ability to write HTML, CSS, and responsive media queries.  You also know how to identify and write responsive units.  It's time to put that knowledge into action by reading someone else's code and adding your own flavor.  You will be building a portfolio website from a template found on [https://html5up.net/](https://html5up.net/).
+The platform is designed to help individuals and organizations better organize how they work through custom systems, applications, and structured consulting engagements.
 
-## Project Set Up
 
-### Follow these steps to set up and work on your project:
+---
 
-_ Watch this walk through video:  https://youtu.be/P2Y9W29kcjs
+🚀 Production Application
 
-- [ ] Create a forked copy of this project.
-- [ ] Add PM as collaborator on Github.
-- [ ] Clone your OWN version of the repository (Not Lambda's by mistake!).
-- [ ] Create a new branch on the clone: `git checkout -b <firstName-lastName>`.
-- [ ] Implement the project on the `<firstName-lastName>` branch, committing changes regularly.
-- [ ] Push commits: `git push origin <firstName-lastName>`.
+Modern frontend built with:
 
-### Follow these steps to download your template and start the project:
+React 19
 
-- [ ] Navigate here: [https://html5up.net/](https://html5up.net/)
-- [ ] You make pick any template you like.  Here are some good choices for a portfolio:
-	- [https://html5up.net/story](https://html5up.net/story)
-	- [https://html5up.net/solid-state](https://html5up.net/solid-state)
-	- [https://html5up.net/miniport](https://html5up.net/miniport)
-	- [https://html5up.net/dimension](https://html5up.net/dimension)
+TypeScript
 
-- [ ] Unzip the code and copy the site to your git repository that you just set up
-  * Note that we won't be utilizing the pre processed CSS structure, you can just ignore any folder with LESS or SASS (SCSS) in it.
-- [ ] Work on the MVP requirements listed below
+Vite
 
-### Follow these steps for completing your project after your MVP is completed:
+Tailwind CSS
 
-- [ ] Submit a Pull-Request to merge `<firstName-lastName>` Branch into master (student's Repo). **Please don't merge your own pull request**
-- [ ] Add your Project Manager as a Reviewer on the Pull-request
-- [ ] PM then will count the HW as done by merging the branch back into master.
 
-## MVP Requirements
+Located in:
 
-- [ ] Study the code base and identify both responsive units and where media queries were used.  Take notes on anything that confuses you or interesting things you find.  Share this information in your standup meeting with your group
-- [ ] Customize the template to you 
-	- [ ] Update the title tag match your name
-	- [ ] Update the place holder content throughout the template to your information
-		* Some templates are much larger than others, you don't need to fill in every little div with information, just try to get the site representing you and your work 
-		* You can use sites like [https://www.pexels.com/](https://www.pexels.com/) for free images to fill in place holders
-		* Showcase projects you have worked on by providing some information and links to your git hub projects
-- [ ] Implement proper attribution: Attribution is required under the [creative commons license](https://html5up.net/license) that came with the website files you downloaded.  Be sure to provide attribution somewhere in the site.  The templates should already come with attribution found in most footers but double check to be sure.
-- [ ] Host your website for the world to see. Follow the instructions found here [https://pages.github.com/](https://pages.github.com/).  Once you have hosted your web page, share it for your peers to see.  This is not a small feat!
+/cjnf-react
 
-## Stretch
 
-- [ ] Study the JavaScript used in your template and see if you can tweak any of the behavior to see how it works
-- [ ] Download another template and see if you can get the CSS preprocessor working on the project
+---
+
+Core Focus
+
+CJNF SOLUTIONS focuses on building:
+
+Workflow and productivity systems
+
+Custom software applications
+
+Structured digital consulting engagements
+
+Operational organization tools
+
+Lightweight infrastructure support (as needed)
+
+
+The emphasis is on systems design, not generic web service delivery.
+
+
+---
+
+Engagement Model
+
+CJNF operates through a consultation-first approach:
+
+1. Discovery
+
+Understanding workflow, operational structure, and pain points.
+
+2. System Design
+
+Designing structured digital solutions tailored to user needs.
+
+3. Development & Implementation
+
+Building applications, workflows, or systems that address identified problems.
+
+4. Iteration & Optimization
+
+Ongoing refinement to improve usability and effectiveness over time.
+
+
+---
+
+System Offerings (Implementation Layer)
+
+CJNF may include supporting infrastructure when required to support system delivery:
+
+Domain configuration (supporting layer only)
+
+Hosting setup (deployment requirement only)
+
+Email system integration (business support layer)
+
+
+These are not standalone services. They exist only as components of larger systems.
+
+
+---
+
+System Packages (Implementation Tiers)
+
+CJNF engagements are structured into system levels:
+
+Starter System — foundational workflow structure and setup
+
+Business System — full workflow + application implementation
+
+Enterprise System — advanced custom systems, integrations, and scaling support
+
+
+These represent system complexity levels, not traditional service bundles.
+
+
+---
+
+Technical Stack
+
+React 19
+
+TypeScript
+
+Vite
+
+Tailwind CSS
+
+Netlify Deployment
+
+Vitest + React Testing Library
+
+
+
+---
+
+Key Capabilities
+
+Responsive UI systems
+
+Component-based architecture
+
+Workflow-driven design approach
+
+Performance-optimized builds
+
+SEO-ready structure
+
+Scalable frontend system design
+
+
+
+---
+
+Project Structure
+
+cjnf-react/
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Trust.tsx
+│   │   ├── Services.tsx
+│   │   ├── Pricing.tsx
+│   │   ├── Contact.tsx
+│   │   └── Footer.tsx
+│   ├── App.tsx
+│   └── main.tsx
+
+
+---
+
+Strategic Direction
+
+CJNF SOLUTIONS is evolving into:
+
+> A systems and software organization focused on building structured digital environments that improve how people work, think, and operate.
+
+
+
+Future Direction Includes:
+
+SaaS productivity systems
+
+Workflow automation tools
+
+Structured personal and business organization platforms
+
+Wellness-oriented system design (SereneMind ecosystem)
+
+Consultation-to-product development pipeline
+
+
+
+---
+
+Operating Philosophy
+
+CJNF prioritizes:
+
+Function over presentation
+
+Systems over static websites
+
+Clarity over complexity
+
+Long-term usability over short-term delivery
+
+
+
+---
+
+Contact
+
+CJNF SOLUTIONS LLC
+Founder: Carl'averis Jackson
+GitHub: https://github.com/CjDaOne
+
+
+---
+
+License
+
+Based on HTML5UP Dimension template (CCA 3.0), extended and adapted for CJNF SOLUTIONS system platform.
+
+
+
