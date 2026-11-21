@@ -1,8 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ticker from '../components/Ticker.astro';
+import { TICKER } from '../data/ticker';
+import { CONTACT } from '../data/site';
+import '../styles/home.css';
 ---
 <Base world="home" title="Tytus Felbor" description="Tytus Felbor: engineer and founder based in Stockholm.">
-  <main id="main" class="wrap">
-    <h1>Tytus Felbor</h1>
+  <main id="main">
+    <section class="hero wrap">
+      <h1 class="sr-only">Tytus Felbor — engineer and founder</h1>
+      <div class="hero__top">
+        <p class="label status"><span class="dot"></span>Tytus Felbor · Stockholm · KTH</p>
+        <p class="label">Engineer &amp; founder</p>
+      </div>
+      <div class="tick" aria-live="off">
+        <Ticker kind="tech" items={TICKER.tech} delayMs={0} />
+        <Ticker kind="biz" items={TICKER.business} delayMs={1400} />
+      </div>
+      <div class="hero__row">
+        <div class="hero__actions">
+          <a class="btn" href="#contact" data-scroll-contact>Get in touch</a>
+          <div class="iconrow">
+            <a class="iconbtn" href={CONTACT.linkedin} aria-label="LinkedIn"><svg class="ico"><use href="#i-in" /></svg></a>
+            <a class="iconbtn" href={CONTACT.github} aria-label="GitHub"><svg class="ico"><use href="#i-gh" /></svg></a>
+            <a class="iconbtn" href={CONTACT.substack} aria-label="Substack"><svg class="ico"><use href="#i-ss" /></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+  <script>
+    import { mountTicker } from '../scripts/ticker';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('.tick__row').forEach((row) =>
+      mountTicker(row, { intervalMs: 2800, delayMs: Number(row.dataset.delay ?? 0), reducedMotion }));
+  </script>
 </Base>
