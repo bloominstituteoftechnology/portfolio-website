@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 for (const [path, world, h1] of [
   ['', 'home', /Tytus Felbor — engineer and founder/],
@@ -22,18 +22,22 @@ test('Get in touch scrolls to contact without changing route', async ({ page }) 
   await expect(page.locator('#contact')).toBeInViewport();
 });
 
-test('Get in touch on home scrolls #contact into view without changing route', async ({ page }) => {
-  // Short viewport so #contact starts below the fold even while the home page is still short.
+// Short viewport so #contact starts below the fold even while the home page is still short.
+async function openHomeWithContactOffscreen(page: Page) {
   await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto('');
   await expect(page.locator('#contact')).not.toBeInViewport();
+}
+
+test('Get in touch on home (nav) scrolls #contact into view without changing route', async ({ page }) => {
+  await openHomeWithContactOffscreen(page);
   await page.getByRole('link', { name: 'Get in touch' }).first().click();
   await expect(page).toHaveURL(/\/portfolio-website\/$/);
   await expect(page.locator('#contact')).toBeInViewport();
 });
 
-test('hero Get in touch button also scrolls to contact', async ({ page }) => {
-  await page.goto('');
+test('hero Get in touch button scrolls to contact', async ({ page }) => {
+  await openHomeWithContactOffscreen(page);
   await page.locator('.hero a[data-scroll-contact]').click();
   await expect(page).toHaveURL(/\/portfolio-website\/$/);
   await expect(page.locator('#contact')).toBeInViewport();

@@ -8,7 +8,7 @@ const { kind, items, delayMs } = Astro.props;
   <span class="tick__chip" data-chip>{items[0][0]}</span>
   <div class="tick__win">
     {items.map(([chip, phrase], i) => (
-      <span class:list={['tick__word', i === 0 ? 'in' : 'wait']} data-chip={chip}>{phrase}</span>
+      <span class:list={['tick__word', i === 0 ? 'in' : 'wait']} data-phrase-chip={chip} aria-hidden={i === 0 ? undefined : 'true'}>{phrase}</span>
     ))}
   </div>
 </div>

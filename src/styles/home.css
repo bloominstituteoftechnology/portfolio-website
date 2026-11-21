@@ -3,13 +3,13 @@
 .hero__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .status { display: inline-flex; align-items: center; gap: 8px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 4px color-mix(in oklab, #2BB673 22%, transparent); }
-.tick { margin-top: 28px; display: grid; gap: 4px; }
+.tick { --tick-fs: clamp(46px, 7.6vw, 104px); margin-top: 28px; display: grid; gap: 4px; }
 .tick__row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 18px; border-top: 1px solid var(--line); padding-top: 6px; }
 .tick__row:last-child { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .tick__chip { font: 500 11px/1 var(--mono); letter-spacing: .1em; padding: 7px 9px; border-radius: 5px; text-align: center; border: 1px solid var(--line); color: var(--mute); }
 .tick__row[data-kind="tech"] .tick__chip { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
-.tick__win { height: clamp(58px, 8.4vw, 112px); overflow: hidden; position: relative; }
-.tick__word { position: absolute; inset: 0; font: 400 clamp(46px, 7.6vw, 104px)/1.08 var(--display); letter-spacing: -.015em; white-space: nowrap; transition: transform .7s var(--ease), opacity .7s var(--ease); }
+.tick__win { height: calc(var(--tick-fs) * 1.2); overflow: hidden; position: relative; }
+.tick__word { position: absolute; inset: 0; font: 400 var(--tick-fs)/1.08 var(--display); letter-spacing: -.015em; white-space: nowrap; transition: transform .7s var(--ease), opacity .7s var(--ease); }
 .tick__row[data-kind="biz"] .tick__word { font-style: italic; color: color-mix(in oklab, var(--ink) 62%, var(--bg)); }
 .tick__word.in { transform: translateY(0); opacity: 1; }
 .tick__word.out { transform: translateY(-100%); opacity: 0; }
@@ -17,8 +17,9 @@
 @media (max-width: 640px) {
   .tick__row { grid-template-columns: 1fr; gap: 6px; }
   .tick__chip { justify-self: start; }
-  .tick__word { white-space: normal; font-size: 40px; }
-  .tick__win { height: 92px; }
+  /* stack words in one grid cell so the window grows to the tallest wrapped phrase */
+  .tick__win { height: auto; display: grid; }
+  .tick__word { position: relative; inset: auto; grid-area: 1 / 1; white-space: normal; font-size: 40px; padding-bottom: .15em; }
 }
 @media (prefers-reduced-motion: reduce) { .tick__word { transition: none; } }
 .hero__row { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; margin-top: 32px; }
