@@ -210,7 +210,7 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
     });
     return o;
   },
-  hex(_r, W, H) {
+  hex(_r, _W, H) {
     let o = '';
     const N = 7, s = 12, cx0 = 96, cy0 = 38;
     const ctr = (c: number, r: number): Pt => [cx0 + s * 1.732 * (c + r / 2), cy0 + s * 1.5 * r];
@@ -231,7 +231,7 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
     o += txt(12, 20, 'YOUR MOVE', A) + txt(12, H - 12, '7×7 · Hex');
     return o;
   },
-  uno(_r, W, H) {
+  uno(_r, _W, H) {
     const RED = '#b3261e', YEL = '#e9b920', GRN = '#1e7a42', BLU = '#2f6fd1';
     let o = '';
     const card = (x: number, y: number, c: string, t: string, rot = 0, tc = '#fff') =>
@@ -241,8 +241,8 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
     for (let i = 2; i >= 0; i--) o += `<rect x="${24 + i * 3}" y="${34 + i * 3}" width="36" height="52" rx="5" ${st(I, 1.2, 'var(--card)')}/>`;
     o += `<rect x="30" y="40" width="24" height="40" rx="4" ${st(M, 1, 'none', 'stroke-dasharray:3 2')}/>`;
     o += card(84, 34, GRN, '7');
-    o += txt(132, 56, 'draw'.padEnd(4), M) + txt(132, 70, 'discard', M);
-    const hand: [string, string, string?][] = [[RED, 'R'], [YEL, 'Y', '#1a1a1a'], [GRN, 'G'], [BLU, 'B'], ['wild', '+4']];
+    o += txt(132, 56, 'draw', M) + txt(132, 70, 'discard', M);
+    const hand: [string, string, string?][] = [[RED, 'R'], [YEL, 'Y', '#1a1a1a'], [GRN, 'G'], [BLU, 'B'], ['wild', '']];
     hand.forEach(([c, t, tc], i) => {
       const x = 90 + i * 34, y = 100 + Math.abs(i - 2) * 3, rot = (i - 2) * 7;
       if (c === 'wild') {
@@ -253,18 +253,17 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
     o += txt(16, H - 12, 'your hand · 5');
     return o;
   },
-  hangman(_r, W, H) {
+  hangman(_r, _W, H) {
     let o = '';
     o += `<path d="M30 148h80M50 148V30h62v16" ${st(I, 2.4)}/>`;
     o += `<circle cx="112" cy="58" r="12" ${st(I, 2)}/><path d="M112 70v34M112 78l-14 14M112 78l14 14" ${st(I, 2)}/>`;
-    o += `<path d="M112 104l-12 22" ${st(M, 2, 'none', 'stroke-dasharray:3 3')}/>`;
     const word = ['P', '_', 'T', 'H', '_', 'N'];
     word.forEach((c, i) => {
       const x = 156 + i * 24;
       o += txt(x + 4, 66, c === '_' ? ' ' : c, I, 18) + `<line x1="${x}" y1="72" x2="${x + 17}" y2="72" ${st(I, 1.6)}/>`;
     });
     o += txt(156, 36, 'HINT · A SNAKE', M);
-    const keys: [string, string][] = [['A', 'miss'], ['E', 'miss'], ['T', 'hit'], ['O', ''], ['I', ''], ['S', ''], ['R', ''], ['L', '']];
+    const keys: [string, string][] = [['A', 'miss'], ['E', 'miss'], ['T', 'hit'], ['O', 'miss'], ['U', 'miss'], ['I', ''], ['S', ''], ['R', '']];
     keys.forEach(([k, state], i) => {
       const x = 156 + (i % 4) * 36, y = 92 + Math.floor(i / 4) * 26;
       const col = state === 'hit' ? A : state === 'miss' ? M : I;
