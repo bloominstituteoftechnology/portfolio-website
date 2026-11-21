@@ -10,13 +10,13 @@ const links = [
 ] as const;
 ---
 <header class="nav">
-  <a class="nav__name" href={url('/')}>Tytus Felbor</a>
+  <a class="nav__name" href={url('/')} data-morph>Tytus Felbor</a>
   <nav class="nav__links" aria-label="Primary">
     {links.map((l) => (
-      <a href={l.href} aria-current={l.world === current ? 'page' : undefined}>{l.label}</a>
+      <a href={l.href} data-morph aria-current={l.world === current ? 'page' : undefined}>{l.label}</a>
     ))}
   </nav>
-  <a class="btn" href="#contact" data-scroll-contact>Get in touch</a>
+  <a class="btn" href="#contact" data-scroll-contact><span class="long">Get in touch</span><span class="short" aria-hidden="true">Contact</span></a>
 </header>
 
 <script>

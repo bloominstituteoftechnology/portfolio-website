@@ -29,7 +29,25 @@ a { color: inherit; text-decoration: none; }
 .nav__name { font: var(--dw) 20px/1 var(--display); letter-spacing: var(--dtrack); }
 .nav__links { display: flex; gap: 22px; font-size: 14px; color: var(--mute); }
 .nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--ink); }
-@media (max-width: 760px) { .nav__links { display: none; } }
+@media (max-width: 760px) {
+  .nav { gap: 8px; padding: 8px 8px 8px 12px; }
+  .nav__name { font-size: 16px; white-space: nowrap; }
+  .nav__links { gap: 10px; font-size: 13px; }
+  .nav .btn { padding: 8px 10px; font-size: 13px; }
+}
+.nav .btn .short { display: none; }
+@media (max-width: 760px) { .nav .btn .long { display: none; } .nav .btn .short { display: inline; } }
+
+/* theme morph between pages */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: tf-grow .9s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes tf-grow {
+    from { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); }
+    to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)); }
+  }
+}
 
 /* page header and section heading */
 .phead { padding: clamp(64px, 9vw, 112px) 0 36px; }
