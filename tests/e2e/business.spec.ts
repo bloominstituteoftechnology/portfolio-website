@@ -27,23 +27,16 @@ test.describe('business page', () => {
     await expect(e.getByRole('link', { name: 'Archived codebase' })).toHaveAttribute('href', 'https://github.com/TFelbor/daedal-studio');
   });
 
-  test('Daedal mark, composer screenshot and pipeline', async ({ page }) => {
+  test('Daedal mark is decorative and the heading stays the name', async ({ page }) => {
     const e = page.locator('.entry', { has: page.getByRole('heading', { name: 'Daedal Studio' }) });
     const mark = e.locator('h2 img');
     await expect(mark).toHaveCount(1);
     await expect(mark).toHaveAttribute('aria-hidden', 'true');
     await expect(mark).toHaveAttribute('alt', '');
-    await expect(e.getByRole('heading', { name: 'Daedal Studio', exact: true })).toBeVisible();
-    await expect(e.locator('figure img')).toHaveAttribute('alt', /composer/i);
-    await expect(e.locator('figcaption')).toHaveText('The composer, September 2026 (pre-beta).');
-    const steps = e.locator('ol.flow > li');
-    await expect(steps).toHaveCount(7);
-    await expect(steps.first()).toContainText('Prompt');
-    await expect(steps.last()).toContainText('Ready print');
-    for (const [i, n] of ['Composer', 'Compiler', 'Printability', 'Slicer', 'Operator'].entries()) await expect(steps.nth(i + 1)).toContainText(n);
+    await expect(e.locator('figure, ol')).toHaveCount(0);
   });
 
-  test('pipeline causes no horizontal overflow at 360px', async ({ page }) => {
+  test('no horizontal overflow at 360px', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('business/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

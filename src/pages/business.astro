@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { url } from '../data/site';
 import mark from '../assets/ventures/daedal-mark.png';
-import composer from '../assets/ventures/daedal-composer.png';
 import '../styles/business.css';
 
 const stats = [
@@ -17,15 +16,6 @@ const oss = [
   ['https://github.com/TFelbor/tcg-dimensions', 'tcg-dimensions', 'Open dataset of card, sleeve and box dimensions with sources. CC BY 4.0.'],
   ['https://github.com/TFelbor/claude-issue-to-pr-template', 'claude-issue-to-pr-template', 'The AI issue→PR pipeline behind 30 merged PRs.'],
   ['https://daedal.studio/deck-box-calculator', 'deck-box-calculator', 'Free tool, still live.'],
-];
-const pipeline: { n?: string; name: string; text: string; tag?: string; end?: 'in' | 'out' }[] = [
-  { name: 'Prompt', text: 'A Commander deck box for 100 double-sleeved cards…', end: 'in' },
-  { n: '01', name: 'Composer', text: 'words → a structured spec (counts, sleeves, millimetres)', tag: 'LLM' },
-  { n: '02', name: 'Compiler', text: "the spec's numbers → exact geometry", tag: 'CSG' },
-  { n: '03', name: 'Printability', text: 'watertight, wall thickness, fit tolerance', tag: 'scored' },
-  { n: '04', name: 'Slicer', text: "your printer's real profile → G-code, time, grams" },
-  { n: '05', name: 'Operator', text: 'dispatched only after you confirm the machine' },
-  { name: 'Ready print', text: '', end: 'out' },
 ];
 ---
 <Base world="biz" title="Business | Tytus Felbor" description="Ventures by Tytus Felbor: a startup, four open-source releases and giving back.">
@@ -43,27 +33,8 @@ const pipeline: { n?: string; name: string; text: string; tag?: string; end?: 'i
           <article class="entry" aria-labelledby="daedal-h">
             <span class="label">Feb–Nov 2026<br />Co-founder &amp; CEO</span>
             <div>
-              <h2 id="daedal-h"><Image class="mark" src={mark} alt="" aria-hidden="true" width={80} height={80} loading="eager" decoding="async" />Daedal Studio</h2>
+              <h2 id="daedal-h"><Image class="mark" src={mark} alt="" aria-hidden="true" height={76} loading="eager" decoding="async" />Daedal Studio</h2>
               <p>Software that designs custom-fit 3D-printed organizers for card and board games, sized to your sleeves and card count and accurate to 0.05 mm. It started as Prompt2Print, a text-to-3D tool, and pivoted to parametric design in August. I ran operations, pitching, outreach and legal across a three-person team in three countries. We were selected for the 28DIGITAL / EIT Digital Venture Incubation Programme (VIP) 2026.</p>
-              <p class="flow__cap label">From a prompt to a ready print</p>
-              <ol class="flow">
-                {pipeline.map((p) => (
-                  <li class:list={['flow__step', p.end && `flow__step--${p.end}`]}>
-                    {p.n && <span class="flow__n">{p.n}</span>}
-                    <b>{p.name}</b>
-                    {p.text && <span>{p.text}</span>}
-                    {p.tag && <span class="flow__tag">· {p.tag}</span>}
-                  </li>
-                ))}
-              </ol>
-              <p class="flow__note">The language model only reads the words; the geometry is computed.</p>
-              <figure class="shot">
-                <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="shot__body">
-                  <Image src={composer} alt="The Daedal Studio composer: pick an archetype, describe the part, and the five-phase pipeline runs when you hit send" width={1280} height={1118} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 640px" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>The composer, September 2026 (pre-beta).</figcaption>
-              </figure>
               <div class="links"><a href="https://daedal.studio">daedal.studio</a><a href="https://github.com/TFelbor/daedal-studio">Archived codebase</a></div>
             </div>
           </article>
