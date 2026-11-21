@@ -37,3 +37,31 @@
   .oss { grid-template-columns: 1fr; }
   .side { position: static; padding-top: 0; margin-top: 30px; }
 }
+
+/* Daedal entry: brand mark, pipeline flow, app screenshot */
+.entry h2 { display: flex; align-items: center; gap: 12px; }
+.entry .mark { width: 38px; height: 38px; flex: none; mix-blend-mode: multiply; }
+.flow__cap { margin-top: 26px; }
+.flow { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 22px; }
+.flow__step { position: relative; display: block; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--card); min-width: 0; }
+.flow__step b { display: block; font: 400 19px/1.15 var(--display); }
+.flow__step > span:not(.flow__n):not(.flow__tag) { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--mute); overflow-wrap: anywhere; }
+.flow__n { font: 500 10.5px var(--mono); color: var(--accent); letter-spacing: .08em; display: block; margin-bottom: 4px; }
+.flow__tag { font: 500 10.5px var(--mono); letter-spacing: .06em; color: var(--accent); }
+.flow__step--in { background: transparent; border-style: dashed; border-color: var(--mute); border-radius: 10px; }
+.flow__step--out { background: var(--accent); border-color: var(--accent); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+.flow__step--out b { font-size: 19px; }
+.flow__step:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%); font: 500 14px/1 var(--mono); color: var(--mute); }
+.flow__note { margin-top: 12px; font-size: 13.5px; color: var(--mute); }
+@media (min-width: 1200px) {
+  .entry:has(.flow) { grid-template-columns: 1fr; gap: 10px; }
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 28px; }
+  .flow__step:not(:last-child)::after { content: "→"; left: auto; right: -22px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .flow__step:nth-child(4)::after { content: ""; }
+}
+.shot { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.shot__bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.shot__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.shot__body { max-height: 420px; overflow: hidden; }
+.shot__body img { display: block; width: 100%; height: auto; }
+.shot figcaption { padding: 9px 12px; font: 500 11px var(--mono); color: var(--mute); border-top: 1px solid var(--line); }
