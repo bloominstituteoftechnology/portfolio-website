@@ -30,6 +30,7 @@ export function mountHex(root: HTMLElement): () => void {
   let dead = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let focus = ((N * N) / 2) | 0;
+  const where = (c: number) => `row ${((c / N) | 0) + 1}, column ${(c % N) + 1}`;
 
   const W = cx(N - 1, N - 1) + 40;
   const Ht = cy(N - 1) + 40;
@@ -73,11 +74,11 @@ export function mountHex(root: HTMLElement): () => void {
     paint();
     if (winner(b) === 1) {
       over = true;
-      msg.textContent = 'You win. The AI is a bit embarrassed.';
+      msg.textContent = `You: ${where(c)} · You win. The AI is a bit embarrassed.`;
       return;
     }
     busy = true;
-    msg.textContent = 'AI thinking…';
+    msg.textContent = `You: ${where(c)} · AI thinking…`;
     timer = setTimeout(() => {
       timer = undefined;
       if (dead) return;
@@ -85,10 +86,11 @@ export function mountHex(root: HTMLElement): () => void {
       if (m >= 0) b[m] = 2;
       busy = false;
       paint();
+      const said = `You: ${where(c)} · AI: ${m >= 0 ? where(m) : 'no move'}`;
       if (winner(b) === 2) {
         over = true;
-        msg.textContent = 'AI wins. New game?';
-      } else msg.textContent = 'Your move';
+        msg.textContent = `${said} · AI wins. New game?`;
+      } else msg.textContent = `${said} · Your move`;
     }, 260);
   }
 

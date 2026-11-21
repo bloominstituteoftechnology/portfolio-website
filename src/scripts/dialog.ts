@@ -3,7 +3,6 @@ type Body = Node | ((root: HTMLElement) => Cleanup);
 
 let cleanup: Cleanup;
 let opener: HTMLElement | null = null;
-let skipClose = 0; // close events queued by our own re-open close(); they must not tear down new content
 let wired = false;
 
 function el(): HTMLDialogElement | null {
@@ -25,10 +24,6 @@ function wire(dlg: HTMLDialogElement): void {
     if (e.target === dlg || (e.target as Element).closest('[data-m-close]')) dlg.close();
   });
   dlg.addEventListener('close', () => {
-    if (skipClose > 0) {
-      skipClose--;
-      return;
-    }
     teardown(dlg);
     const o = opener;
     opener = null;
@@ -41,15 +36,13 @@ export function openDialog(title: string, body: Body, from: HTMLElement | null =
   const dlg = el();
   if (!dlg) return;
   wire(dlg);
-  if (dlg.open) {
-    skipClose++; // its queued close event is ours; ignore it
-    dlg.close();
-  }
+  // Re-opening while already open swaps the content in place: no close() (so no queued close event to
+  // swallow) and no second showModal(). The original opener keeps the focus-return slot.
   teardown(dlg);
-  opener = from;
+  opener = from ?? (dlg.open ? opener : null);
   dlg.querySelector('[data-m-title]')!.textContent = title;
   const root = dlg.querySelector<HTMLElement>('[data-m-body]')!;
-  dlg.showModal();
+  if (!dlg.open) dlg.showModal();
   if (typeof body === 'function') cleanup = body(root);
   else root.append(body);
 }

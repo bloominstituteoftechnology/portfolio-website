@@ -17,13 +17,22 @@ test.describe('hex', () => {
     await expect(page.locator('#tf-dialog polygon.ai')).toHaveCount(1, { timeout: 1000 });
   });
 
+  test('status announces both moves with coordinates', async ({ page }) => {
+    await openHex(page);
+    await cells(page).nth(24).click(); // row 4, column 4
+    await expect(page.locator('#tf-dialog [data-msg]')).toHaveText(/^You: row 4, column 4 · AI: row \d, column \d · Your move$/, {
+      timeout: 1000,
+    });
+  });
+
   test('clicks while the AI is thinking are ignored', async ({ page }) => {
     await openHex(page);
     await cells(page).nth(24).click();
-    await expect(page.locator('#tf-dialog [data-msg]')).toHaveText('AI thinking…');
     await cells(page).nth(0).dispatchEvent('click');
-    await expect(stones(page)).toHaveCount(1);
-    await expect(page.locator('#tf-dialog [data-msg]')).toHaveText('Your move');
+    // assert right away, before the AI's 260ms timer can fire
+    await expect(page.locator('#tf-dialog polygon.you')).toHaveCount(1);
+    expect(await cells(page).nth(0).evaluate((e) => e.getAttribute('class') || '')).toBe('');
+    await expect(page.locator('#tf-dialog [data-msg]')).toContainText('Your move');
     await expect(stones(page)).toHaveCount(2);
   });
 
@@ -73,9 +82,27 @@ test.describe('hex', () => {
 
   test('missing game modules show the placeholder', async ({ page }) => {
     await page.goto('technical/');
-    await page.locator('.idx .pcard[data-play="uno"]').click();
+    await page.locator('.idx .pcard[data-play="hangman"]').click();
     await expect(page.locator('#tf-dialog')).toContainText('This game is not available right now.');
   });
+});
+
+test('opening again while open, then closing once, still tears down and returns focus', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('technical/');
+  const card = page.locator('.idx .pcard[data-play="hex"]');
+  await card.click();
+  await expect(page.locator('#tf-dialog .hex__board')).toBeVisible();
+  await page.evaluate(() => document.querySelector<HTMLElement>('.idx .pcard[data-play="hex"]')!.click());
+  await expect(page.locator('#tf-dialog .hex__board')).toBeVisible();
+  await page.waitForTimeout(200);
+  await expect(page.locator('#tf-dialog .hex__board')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#tf-dialog')).toBeHidden();
+  await expect(page.locator('#tf-dialog [data-m-body] > *')).toHaveCount(0);
+  await expect(card).toBeFocused();
+  expect(errors).toEqual([]);
 });
 
 test('closing returns focus to the clicked card (even a game card)', async ({ page }) => {
@@ -93,4 +120,79 @@ test('details dialog is named after the project', async ({ page }) => {
   await expect(dlg).toHaveAccessibleName(/3D machine vision/i);
   await expect(dlg).toContainText('Polytech Nice-Sophia · 3D Machine Vision');
   await expect(dlg.locator('[data-m-title]')).toContainText(/3D machine vision/i);
+});
+
+const hand = (page: Page) => page.locator('#tf-dialog .uno__hand button');
+const status = (page: Page) => page.locator('#tf-dialog [data-msg]');
+const turn = (page: Page) => page.locator('#tf-dialog .uno');
+const openUno = async (page: Page) => {
+  await page.goto('technical/');
+  await page.locator('.idx .pcard[data-play="uno"]').click();
+  await expect(hand(page).first()).toBeVisible();
+};
+/** Do one thing as the player: pick a colour, keep a drawn card, play the first legal card, or draw. */
+const act = async (page: Page) => {
+  const dlg = page.locator('#tf-dialog');
+  const colour = dlg.getByRole('group', { name: 'Choose a colour' }).getByRole('button', { name: 'Green' });
+  if (await colour.isVisible()) return colour.click();
+  const keep = dlg.getByRole('button', { name: 'Keep card' });
+  if (await keep.isVisible()) return keep.click();
+  const legal = page.locator('#tf-dialog .uno__hand button:not([aria-disabled="true"])');
+  if (await legal.count()) return legal.first().click();
+  return dlg.getByRole('button', { name: 'Draw', exact: true }).click();
+};
+const untilBotTurn = async (page: Page) => {
+  for (let i = 0; i < 12 && (await turn(page).getAttribute('data-turn')) !== 'bot'; i++) await act(page);
+  await expect(turn(page)).toHaveAttribute('data-turn', 'bot');
+};
+
+test.describe('uno', () => {
+  test('deals seven cards with accessible names; illegal ones are aria-disabled', async ({ page }) => {
+    await openUno(page);
+    await expect(hand(page)).toHaveCount(7);
+    const info = await hand(page).evaluateAll((bs) =>
+      bs.map((b) => ({ name: b.getAttribute('aria-label'), dis: b.getAttribute('aria-disabled') })),
+    );
+    for (const i of info) {
+      expect(i.name).toMatch(/^(Red|Yellow|Green|Blue) (\d|Skip|Reverse|Draw Two)$|^Wild( Draw Four)?$/);
+      expect([null, 'true']).toContain(i.dis);
+    }
+    await expect(page.locator('#tf-dialog')).toContainText('Bot');
+  });
+
+  test('the bot answers within 1.5s of my move', async ({ page }) => {
+    await openUno(page);
+    await untilBotTurn(page);
+    await expect(status(page)).toContainText(/Bot (played|draws)/, { timeout: 1500 });
+  });
+
+  test('clicks while the bot is thinking are ignored', async ({ page }) => {
+    await openUno(page);
+    await untilBotTurn(page);
+    const n = await hand(page).count();
+    await hand(page).first().dispatchEvent('click');
+    await page.locator('#tf-dialog [data-draw]').dispatchEvent('click');
+    expect(await hand(page).count()).toBe(n);
+    await expect(turn(page)).toHaveAttribute('data-turn', 'bot');
+    await expect(hand(page).first()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('New game deals a fresh hand', async ({ page }) => {
+    await openUno(page);
+    await untilBotTurn(page);
+    await page.getByRole('button', { name: 'New game' }).click();
+    await expect(hand(page)).toHaveCount(7);
+    await expect(turn(page)).toHaveAttribute('data-turn', 'you');
+  });
+
+  test('Escape mid-bot-turn causes no page error', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await openUno(page);
+    await untilBotTurn(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#tf-dialog')).toBeHidden();
+    await page.waitForTimeout(1500);
+    expect(errors).toEqual([]);
+  });
 });

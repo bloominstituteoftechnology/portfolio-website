@@ -81,8 +81,35 @@ dialog.modal::backdrop { background: rgba(5,6,8,.72); backdrop-filter: blur(4px)
 .hex__board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .hex__note { margin-top: 10px; line-height: 1.5; }
 
+.uno { --uno-red: #d8402f; --uno-yellow: #e9b920; --uno-green: #2f9e57; --uno-blue: #2f6fd1; }
+.uno__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.uno__bot { margin: 4px 0 10px; }
+.uno__table { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.uno__side { display: grid; gap: 10px; }
+.uno__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.uno__actions [aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.uno__hand { display: flex; flex-wrap: wrap; gap: 8px; }
+.uno__pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.uno__pick[hidden], .uno [hidden] { display: none; }
+.uno__swatch { border: 2px solid var(--ink); border-radius: 8px; padding: 8px 14px; font: 600 14px var(--sans); color: #fff; cursor: pointer; }
+.uno__swatch[data-color="yellow"] { color: #1a1a1a; }
+.uno [data-color="red"] { background: var(--uno-red); }
+.uno [data-color="yellow"] { background: var(--uno-yellow); }
+.uno [data-color="green"] { background: var(--uno-green); }
+.uno [data-color="blue"] { background: var(--uno-blue); }
+.uno-card { display: inline-grid; place-items: center; width: 54px; height: 78px; border-radius: 9px; border: 2px solid var(--ink); font: 700 22px var(--sans); color: #fff; padding: 0; cursor: pointer; }
+.uno-card[data-color="yellow"] { color: #1a1a1a; }
+.uno-card[data-color="wild"] { background: conic-gradient(var(--uno-red) 0 25%, var(--uno-blue) 0 50%, var(--uno-green) 0 75%, var(--uno-yellow) 0); text-shadow: 0 0 4px #000, 0 0 2px #000; }
+span.uno-card { cursor: default; width: 66px; height: 96px; font-size: 28px; }
+button.uno-card:hover:not([aria-disabled="true"]) { transform: translateY(-4px); }
+button.uno-card:focus-visible, .uno__swatch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.uno-card[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.uno [data-colour] { padding: 3px 8px; border-radius: 6px; color: #fff; display: inline-block; }
+.uno [data-colour][data-color="yellow"] { color: #1a1a1a; }
+
 @media (prefers-reduced-motion: reduce) {
   .pcard, .pcard__vis svg, .pcard__vis img, .hex__board polygon { transition: none; }
+  button.uno-card:hover { transform: none; }
   .pcard:hover { transform: none; }
   .pcard:hover .pcard__vis svg, .pcard:hover .pcard__vis img { transform: none; }
 }
