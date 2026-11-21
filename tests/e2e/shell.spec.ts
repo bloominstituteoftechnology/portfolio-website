@@ -42,3 +42,13 @@ test('hero Get in touch button scrolls to contact', async ({ page }) => {
   await expect(page).toHaveURL(/\/portfolio-website\/$/);
   await expect(page.locator('#contact')).toBeInViewport();
 });
+
+test('Get in touch via keyboard moves focus into the contact section', async ({ page }) => {
+  await page.goto('technical/');
+  await page.getByRole('link', { name: 'Get in touch' }).first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#contact')).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('#contact'))).toBe(true);
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.closest('#contact') !== null && document.activeElement?.tagName)).toBe('A');
+});

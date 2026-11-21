@@ -26,6 +26,9 @@ const links = [
     const target = document.getElementById('contact');
     if (!link || !target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // preventDefault cancelled the native fragment focus: move focus into the section ourselves.
+    target.querySelector<HTMLElement>('#contact-h')?.focus({ preventScroll: true });
   });
 </script>

@@ -72,7 +72,11 @@ export function openGame(play: Play, title: string, from: HTMLElement | null = n
           stop = (mount as (r: HTMLElement) => Cleanup)(root);
         })
         .catch(() => {
-          if (!closed) note.textContent = 'This game is not available right now.';
+          if (closed) return;
+          const msg = document.createElement('p');
+          msg.className = 'modal__note';
+          msg.textContent = 'This game is not available right now.';
+          root.replaceChildren(msg);
         });
       return () => {
         closed = true;

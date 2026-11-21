@@ -169,6 +169,12 @@ test.describe('uno', () => {
     await expect(page.locator('#tf-dialog')).toContainText('Bot');
   });
 
+  test('on open, focus lands on a playable card when one exists', async ({ page }) => {
+    await openUno(page);
+    const playable = page.locator('#tf-dialog .uno__hand button:not([aria-disabled="true"])');
+    if (await playable.count()) await expect(playable.first()).toBeFocused();
+  });
+
   test('the bot answers within 1.5s of my move', async ({ page }) => {
     await openUno(page);
     await untilBotTurn(page);

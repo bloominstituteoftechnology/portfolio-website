@@ -24,6 +24,39 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/og.png`
   <head>
     <meta charset="utf-8" />
     <slot name="head" />
+    <script is:inline>
+      // Cross-document theme morph. Classic script in <head> so it is registered before the first
+      // render, ahead of any module bundle: remember where the user clicked, reveal from there.
+      (function () {
+        var KEY = 'tf:morph';
+        document.addEventListener('click', function (e) {
+          try {
+            var t = e.target;
+            var link = t && t.closest && t.closest('[data-morph]');
+            if (!link) return;
+            if ((e.clientX === 0 && e.clientY === 0) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+              sessionStorage.removeItem(KEY);
+              return;
+            }
+            sessionStorage.setItem(KEY, JSON.stringify({ x: e.clientX, y: e.clientY }));
+          } catch (_) {}
+        });
+        window.addEventListener('pagereveal', function (e) {
+          var root = document.documentElement;
+          var clear = function () { root.style.removeProperty('--x'); root.style.removeProperty('--y'); };
+          try {
+            var raw = sessionStorage.getItem(KEY);
+            sessionStorage.removeItem(KEY);
+            if (!e.viewTransition) return;
+            var p = raw ? JSON.parse(raw) : null;
+            if (p && isFinite(p.x) && isFinite(p.y)) {
+              root.style.setProperty('--x', p.x + 'px');
+              root.style.setProperty('--y', p.y + 'px');
+            } else clear();
+          } catch (_) { try { clear(); } catch (__) {} }
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -53,8 +86,5 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/og.png`
     <slot />
     <Contact />
     <footer class="footer wrap"><span class="label">Based in Stockholm</span></footer>
-  <script>
-    import '../scripts/morph.ts';
-  </script>
   </body>
 </html>

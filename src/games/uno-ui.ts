@@ -76,7 +76,9 @@ export function mountUno(root: HTMLElement): () => void {
         pending !== null
           ? picker.querySelector<HTMLElement>('button')
           : (was >= 0 ? (handEl.children[Math.min(was, handEl.children.length - 1)] as HTMLElement) : null) ??
-            (keepBtn.hidden ? drawBtn : keepBtn);
+            (keepBtn.hidden
+              ? handEl.querySelector<HTMLElement>('button:not([aria-disabled="true"])') ?? drawBtn
+              : keepBtn);
       target?.focus();
     }
   }

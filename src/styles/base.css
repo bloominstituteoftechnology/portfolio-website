@@ -40,7 +40,13 @@ a { color: inherit; text-decoration: none; }
   /* the Technical world's mono name is wider than the serifs: keep the bar inside a 360px screen */
   .nav { gap: 6px; padding-left: 10px; }
   .nav__name { font-size: 12.5px; }
-  .nav__links { gap: 8px; }
+  .nav__links { gap: 8px; min-width: 0; }
+}
+@media (max-width: 400px) {
+  .nav { gap: 4px; padding-left: 8px; padding-right: 6px; }
+  .nav__name { font-size: 11.5px; }
+  .nav__links { gap: 6px; font-size: 12px; }
+  .nav .btn { padding: 7px 8px; font-size: 12px; }
 }
 .nav .btn .short { display: none; }
 @media (max-width: 760px) { .nav .btn .long { display: none; } .nav .btn .short { display: inline; } }

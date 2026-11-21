@@ -17,7 +17,7 @@ test('doors: copy, soon card, morph links', async ({ page }) => {
   await expect(work.locator('.door--tech')).toContainText('38 projects · 3 co-authored');
   await expect(work.locator('.door--tech .term')).toContainText(`+${PROJECTS.length - 5}`);
   await expect(work.locator('.door--biz')).toContainText('3 chapters');
-  await expect(work.locator('.door--biz')).toContainText('Codebase and dataset, open-sourced');
+  await expect(work.locator('.door--biz')).toContainText('Code and dataset, open-sourced');
   for (const [sel, path] of [['.door--tech', '/technical/'], ['.door--biz', '/business/']] as const) {
     const a = work.locator(sel);
     await expect(a).toHaveAttribute('href', new RegExp(path + '$'));

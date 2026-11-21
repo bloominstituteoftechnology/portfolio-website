@@ -33,3 +33,7 @@ npm run e2e                               # builds, previews and runs the browse
 
 `npm run build` writes the site to `dist/`. A GitHub Actions workflow publishes `dist/` to GitHub Pages
 from the `master` branch.
+
+Before the first merge to `master`, set Settings > Pages > Source to "GitHub Actions" (build type
+`workflow`). If the "Deploy to GitHub Pages" workflow did not trigger on the merge, run it manually
+from the Actions tab (`workflow_dispatch`).
