@@ -22,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en" data-world={world}>
   <head>
     <meta charset="utf-8" />
+    <slot name="head" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

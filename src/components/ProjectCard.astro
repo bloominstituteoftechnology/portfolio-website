@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import { LANG_COLORS, filterKeysOf, visualKindOf, type Project } from '../data/projects';
+import { renderVisual } from '../visuals';
+import cv from '../assets/projects/cv.jpg';
+import gng from '../assets/projects/gng.jpg';
+import opt from '../assets/projects/opt.jpg';
+import ros from '../assets/projects/ros.jpg';
+
+interface Props { project: Project; featured?: boolean }
+const { project: p, featured = false } = Astro.props;
+const IMAGES = { cv, gng, opt, ros };
+const owner = p.repo ? p.repo.split('/')[0] : null;
+const href = p.repo ? `https://github.com/${p.repo}` : undefined;
+const ext = p.play ? '▶ Play' : p.repo ? `${owner === 'TFelbor' ? '' : `@${owner} `}↗` : 'Details →';
+const badge = p.badge ?? (p.coauthor ? 'Co-author' : null);
+const svg = p.image ? '' : renderVisual(visualKindOf(p), p.id, 320, featured ? 168 : 180);
+const common = {
+  class: 'pcard',
+  'data-keys': filterKeysOf(p).join(' '),
+  'data-title': p.title,
+  'data-course': p.course ?? '',
+  'data-desc': p.desc,
+};
+const Tag = href ? 'a' : 'button';
+const attrs = href
+  ? { ...common, href, ...(p.play ? { 'data-play': p.play } : {}) }
+  : { ...common, type: 'button' as const, 'data-detail': '' };
+---
+<Tag {...attrs}>
+  <div class="pcard__vis">
+    {p.image
+      ? <Picture src={IMAGES[p.image]} alt="" formats={['avif', 'webp']} widths={[480, 960]} sizes="(max-width: 680px) 100vw, (max-width: 960px) 50vw, 400px" loading="lazy" />
+      : <Fragment set:html={svg} />}
+  </div>
+  <div class="pcard__body">
+    <div class="pcard__top"><h3>{p.title}</h3><span class:list={['pcard__ext', { pcard__play: p.play }]}>{ext}</span></div>
+    <p>{p.desc}</p>
+    <div class="tags">
+      {badge && <span class="hl">{badge}</span>}
+      {p.course && <span class="hl">Coursework</span>}
+      {p.tags.map((t) =>
+        LANG_COLORS[t]
+          ? <span class="lang"><i style={`background:${LANG_COLORS[t]}`}></i>{t}</span>
+          : t === 'Fork' ? <span class="fork">⑂ Fork</span> : <span>{t}</span>)}
+    </div>
+  </div>
+</Tag>

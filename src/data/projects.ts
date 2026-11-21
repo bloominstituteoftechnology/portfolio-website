@@ -99,3 +99,13 @@ export function matchesFilter(p: Project, f: FilterKey): boolean {
   if (f === 'co') return !!p.coauthor;
   return p.cat === f;
 }
+
+/** The generated-visual kind a card without a photo uses. */
+export function visualKindOf(p: Project): VisualKind {
+  return p.visual ?? (p.cat === 'rl' ? 'ai' : p.cat);
+}
+
+/** Every filter key a project answers to, e.g. `['all', 'robotics', 'course']`. */
+export function filterKeysOf(p: Project): FilterKey[] {
+  return FILTERS.map((f) => f.key).filter((k) => matchesFilter(p, k));
+}

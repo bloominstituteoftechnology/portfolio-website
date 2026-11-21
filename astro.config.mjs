@@ -5,4 +5,5 @@ export default defineConfig({
   base: '/portfolio-website',
   trailingSlash: 'always',
   output: 'static',
+  build: { inlineStylesheets: 'always' },
 });

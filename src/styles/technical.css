@@ -1,0 +1,78 @@
+/* Technical page: header, stats, project grids, cards, filters, dialog. Ported from the approved mockup. */
+/* .phead, .back and .sec-h live in base.css */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.stats div { padding: 18px 20px; border-right: 1px solid var(--line); }
+.stats div:last-child { border-right: 0; }
+.stats b { font: 500 30px/1 var(--mono); letter-spacing: -.04em; display: block; margin-bottom: 8px; color: var(--ink); }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats div:nth-child(2) { border-right: 0; }
+  .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+.feat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.idx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 960px) { .idx { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .feat, .idx { grid-template-columns: 1fr; } }
+
+.pcard { display: flex; flex-direction: column; width: 100%; text-align: left; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; cursor: pointer; padding: 0; transition: border-color .3s, transform .4s var(--ease); }
+.pcard[hidden] { display: none; }
+/* Pre-paint filter: set from the URL by a head script, dropped once filters.ts takes over. */
+html[data-f="all"] .idx .pcard:not([data-keys~="all"]) { display: none; }
+html[data-f="ai"] .idx .pcard:not([data-keys~="ai"]) { display: none; }
+html[data-f="rl"] .idx .pcard:not([data-keys~="rl"]) { display: none; }
+html[data-f="robotics"] .idx .pcard:not([data-keys~="robotics"]) { display: none; }
+html[data-f="algo"] .idx .pcard:not([data-keys~="algo"]) { display: none; }
+html[data-f="data"] .idx .pcard:not([data-keys~="data"]) { display: none; }
+html[data-f="tools"] .idx .pcard:not([data-keys~="tools"]) { display: none; }
+html[data-f="apps"] .idx .pcard:not([data-keys~="apps"]) { display: none; }
+html[data-f="course"] .idx .pcard:not([data-keys~="course"]) { display: none; }
+html[data-f="co"] .idx .pcard:not([data-keys~="co"]) { display: none; }
+.pcard:hover { border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); transform: translateY(-3px); }
+.pcard__vis { aspect-ratio: 16/9; border-bottom: 1px solid var(--line); overflow: hidden; background: color-mix(in oklab, var(--ink) 2%, var(--card)); }
+.feat .pcard__vis { aspect-ratio: 16/8.4; }
+.pcard__vis svg, .pcard__vis img { display: block; width: 100%; height: 100%; transition: transform .8s var(--ease); }
+.pcard__vis img { object-fit: cover; }
+.pcard__vis picture { display: block; width: 100%; height: 100%; }
+.pcard:hover .pcard__vis svg, .pcard:hover .pcard__vis img { transform: scale(1.035); }
+.pcard__body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.pcard__top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.pcard h3 { font: 500 16.5px/1.3 var(--sans); }
+.feat .pcard h3 { font-size: 19px; }
+.pcard p { font-size: 14px; color: var(--mute); margin-top: 6px; flex: 1; }
+.pcard__ext { font: 500 12px var(--mono); color: var(--mute); white-space: nowrap; transition: color .2s; }
+.pcard:hover .pcard__ext { color: var(--accent); }
+.pcard__play { color: var(--accent); }
+
+.tags { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.tags span { font: 500 11px var(--mono); padding: 4px 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--mute); }
+.tags .hl { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+.tags .lang { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.tags .lang i { width: 8px; height: 8px; border-radius: 50%; }
+.tags .fork { border-style: dashed; }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters[hidden] { display: none; }
+.filters button { font: 500 12px var(--mono); padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0A0B0D; }
+.filters sup { opacity: .6; margin-left: 3px; }
+
+dialog.modal { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); padding: 0; margin: auto; width: min(640px, 100% - 32px); max-height: calc(100dvh - 32px); overflow: auto; }
+dialog.modal::backdrop { background: rgba(5,6,8,.72); backdrop-filter: blur(4px); }
+.modal__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.modal__body { padding: 18px; }
+.modal__vis { aspect-ratio: 16/9; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 14px; }
+.modal__vis svg, .modal__vis img, .modal__vis picture { display: block; width: 100%; height: 100%; }
+.modal__vis img { object-fit: cover; }
+.modal__body h3 { font: 500 22px/1.2 var(--sans); }
+.modal__body .label { margin-top: 8px; }
+.modal__body p:not(.label) { color: var(--mute); margin-top: 8px; }
+.modal__note { color: var(--mute); }
+.modal__x { background: none; border: 1px solid var(--line); color: var(--ink); width: 32px; height: 32px; border-radius: 7px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard, .pcard__vis svg, .pcard__vis img { transition: none; }
+  .pcard:hover { transform: none; }
+  .pcard:hover .pcard__vis svg, .pcard:hover .pcard__vis img { transform: none; }
+}

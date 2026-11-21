@@ -1,8 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import GameDialog from '../components/GameDialog.astro';
+import { FILTERS, PROJECTS, matchesFilter } from '../data/projects';
+import { url } from '../data/site';
+import '../styles/technical.css';
+
+const featured = PROJECTS.filter((p) => p.featured);
+const coauthored = PROJECTS.filter((p) => p.coauthor).length;
+const keys = FILTERS.map((f) => f.key);
+const count = (k: (typeof keys)[number]) => PROJECTS.filter((p) => matchesFilter(p, k)).length;
 ---
 <Base world="tech" title="Technical | Tytus Felbor" description="Engineering projects by Tytus Felbor: research, robotics and AI.">
-  <main id="main" class="wrap">
-    <h1>Engineering_</h1>
+  <script is:inline slot="head" define:vars={{ keys }}>
+    // Filter before first paint (CSS keyed on html[data-f]) so the page height already matches when the browser restores scroll.
+    (function () {
+      var f = new URLSearchParams(location.search).get('f');
+      document.documentElement.dataset.f = f && keys.indexOf(f) >= 0 ? f : 'all';
+    })();
+  </script>
+  <main id="main">
+    <section class="phead wrap">
+      <a class="back" href={url('/')}>← home</a>
+      <h1>Engineering_</h1>
+      <p>Robotics, reinforcement learning, spiking networks, AI agents and the algorithms underneath them. Cards open the repo, a playable game, or the coursework details.</p>
+    </section>
+    <section class="wrap">
+      <div class="stats label"><div><b>{PROJECTS.length}</b> projects</div><span class="sr-only"> · </span><div><b>{coauthored}</b> co-authored</div><span class="sr-only"> · </span><div><b>1</b> paper in progress</div></div>
+      <div class="sec-h"><h2>Featured</h2><span class="label">Research · robotics · agents</span></div>
+      <div class="feat">{featured.map((p) => <ProjectCard project={p} featured />)}</div>
+      <div class="sec-h"><h2>Index</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+          {FILTERS.map((f) => <button type="button" data-f={f.key} aria-pressed={f.key === 'all' ? 'true' : 'false'}>{f.label}<sup>{count(f.key)}</sup></button>)}
+        </div>
+      </div>
+      <div class="idx">{PROJECTS.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
   </main>
+  <GameDialog />
+  <script>
+    import { initFilters } from '../scripts/filters';
+    import { wireCards } from '../scripts/dialog';
+    initFilters();
+    wireCards(document.querySelector('main')!);
+  </script>
 </Base>
