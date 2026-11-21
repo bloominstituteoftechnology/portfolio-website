@@ -71,8 +71,18 @@ dialog.modal::backdrop { background: rgba(5,6,8,.72); backdrop-filter: blur(4px)
 .modal__note { color: var(--mute); }
 .modal__x { background: none; border: 1px solid var(--line); color: var(--ink); width: 32px; height: 32px; border-radius: 7px; cursor: pointer; }
 
+.hex__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.hex__board { width: 100%; height: auto; display: block; outline: none; }
+.hex__board polygon { fill: color-mix(in oklab, var(--ink) 5%, var(--card)); stroke: var(--line); stroke-width: 1.5; cursor: pointer; transition: fill .15s; }
+.hex__board polygon:hover { fill: color-mix(in oklab, var(--accent) 25%, var(--card)); }
+.hex__board polygon.you { fill: var(--accent); cursor: default; }
+.hex__board polygon.ai { fill: var(--ink); cursor: default; }
+.hex__board polygon.focus { stroke: var(--ink); stroke-width: 3.5; }
+.hex__board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.hex__note { margin-top: 10px; line-height: 1.5; }
+
 @media (prefers-reduced-motion: reduce) {
-  .pcard, .pcard__vis svg, .pcard__vis img { transition: none; }
+  .pcard, .pcard__vis svg, .pcard__vis img, .hex__board polygon { transition: none; }
   .pcard:hover { transform: none; }
   .pcard:hover .pcard__vis svg, .pcard:hover .pcard__vis img { transform: none; }
 }
