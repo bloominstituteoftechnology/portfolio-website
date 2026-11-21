@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ticker from '../components/Ticker.astro';
+import Origins from '../components/Origins.astro';
 import { TICKER } from '../data/ticker';
 import { CONTACT } from '../data/site';
 import '../styles/home.css';
@@ -28,6 +29,7 @@ import '../styles/home.css';
         </div>
       </div>
     </section>
+    <Origins />
   </main>
   <script>
     import { mountTicker } from '../scripts/ticker';
