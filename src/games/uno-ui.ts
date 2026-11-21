@@ -12,7 +12,7 @@ const plural = (n: number) => `${n} card${n === 1 ? '' : 's'}`;
 
 function cardHtml(c: Card, tag: 'button' | 'span', extra = ''): string {
   const glyph = typeof c.kind === 'number' ? String(c.kind) : GLYPH[c.kind];
-  return `<${tag} class="uno-card" data-color="${c.color ?? 'wild'}" ${extra}><span aria-hidden="true">${glyph}</span></${tag}>`;
+  return `<${tag} class="uno-card" data-glyph="${glyph}" data-color="${c.color ?? 'wild'}"${c.color ? ` data-cue="${c.color[0].toUpperCase()}"` : ''} ${extra}></${tag}>`;
 }
 
 export function mountUno(root: HTMLElement): () => void {

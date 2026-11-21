@@ -19,8 +19,8 @@ export function mountHangman(root: HTMLElement): () => void {
 
   root.innerHTML = `<div class="hang">
     <div class="hang__bar"><span class="label" data-msg role="status"></span><button type="button" class="btn btn--ghost" data-reset>New game</button></div>
-    <svg viewBox="0 0 220 190" class="hang__art" role="img" aria-hidden="true" focusable="false"></svg>
-    <p class="hang__word" data-word></p>
+    <svg viewBox="0 0 220 190" class="hang__art" aria-hidden="true" focusable="false"></svg>
+    <p class="hang__word" data-word role="img"></p>
     <p class="hang__hint label" data-hint></p>
     <div class="hang__keys" role="group" aria-label="Letters">
       ${LETTERS.map((l) => `<button type="button" class="hang__key" data-k="${l}" aria-label="${l}">${l}</button>`).join('')}
@@ -54,7 +54,7 @@ export function mountHangman(root: HTMLElement): () => void {
       .join('');
     wordEl.setAttribute(
       'aria-label',
-      `Word: ${[...r.word].map((c) => (r.guessed.includes(c) || lost ? c : 'blank')).join(' ')}`,
+      `Word: ${[...r.word].map((c) => (r.guessed.includes(c) || lost ? c : '_')).join(' ')}, ${r.word.length} letters`,
     );
     hintEl.textContent = `Hint: ${r.hint} · ${r.word.length} letters · ${r.wrong} of ${r.max} wrong`;
     parts.forEach((g, i) => g.setAttribute('style', i < r.wrong ? '' : 'display:none'));

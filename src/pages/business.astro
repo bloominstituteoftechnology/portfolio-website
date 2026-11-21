@@ -1,8 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+import '../styles/business.css';
+
+const stats = [
+  ['9 mo', 'idea to the end of the EIT Digital VIP'],
+  ['3', 'founders, 3 countries'],
+  ['129', 'merged PRs, 30 written by AI agents'],
+  ['4', 'open-source releases'],
+];
+const oss = [
+  ['https://github.com/TFelbor/daedal-studio', 'daedal-studio', 'Full codebase: parametric CSG engine, print pipeline. Apache 2.0.'],
+  ['https://github.com/TFelbor/tcg-dimensions', 'tcg-dimensions', 'Open dataset of card, sleeve and box dimensions with sources. CC BY 4.0.'],
+  ['https://github.com/TFelbor/claude-issue-to-pr-template', 'claude-issue-to-pr-template', 'The AI issue→PR pipeline behind 30 merged PRs.'],
+  ['https://daedal.studio/deck-box-calculator', 'deck-box-calculator', 'Free tool, still live.'],
+];
 ---
-<Base world="biz" title="Business | Tytus Felbor" description="Ventures by Tytus Felbor: a startup and giving back.">
-  <main id="main" class="wrap">
-    <h1>Ventures</h1>
+<Base world="biz" title="Business | Tytus Felbor" description="Ventures by Tytus Felbor: a startup, an open-source release and giving back.">
+  <main id="main">
+    <section class="phead wrap">
+      <a class="back" href={url('/')}>← Home</a>
+      <h1>Ventures</h1>
+    </section>
+    <section class="wrap">
+      <div class="bstats">
+        {stats.map(([n, t]) => <><div><b>{n}</b><span class="sr-only"> · </span><span>{t}</span></div>{' '}</>)}
+      </div>
+      <div class="biz">
+        <div>
+          <article class="entry" aria-labelledby="daedal-h">
+            <span class="label">Feb–Nov 2026<br />Co-founder &amp; CEO</span>
+            <div>
+              <h2 id="daedal-h">Daedal Studio</h2>
+              <p>Software that designs custom-fit 3D-printed organizers for card and board games, sized to your sleeves and card count and accurate to 0.05 mm. It started as Prompt2Print, a text-to-3D tool, and pivoted to parametric design in August. I ran operations, pitching, outreach and legal across a three-person team in three countries. We were selected for the 28DIGITAL / EIT Digital Venture Incubation Programme (VIP) 2026.</p>
+              <div class="links"><a href="https://daedal.studio">daedal.studio</a><a href="https://github.com/TFelbor/daedal-studio">Archived codebase</a></div>
+            </div>
+          </article>
+          <article class="entry" aria-labelledby="oss-h">
+            <span class="label">Open source<br />Released Nov 2026</span>
+            <div>
+              <h2 id="oss-h">What we gave away</h2>
+              <div class="oss">
+                {oss.map(([href, name, text]) => <a href={href}><b>{name}</b><span>{text}</span></a>)}
+              </div>
+            </div>
+          </article>
+        </div>
+        <aside class="side" aria-label="Current venture">
+          <div class="venture">
+            <span class="label live status"><span class="dot"></span>Live</span>
+            <span class="label">Current venture · Stockholm</span>
+            <h2>In the works</h2>
+            <p>Co-founding a sports-broadcasting startup. Name and details when it's ready.</p>
+            <span class="soon" aria-disabled="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Link coming soon</span>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 </Base>

@@ -1,0 +1,39 @@
+/* Business page: stats, entries, open-source tiles, current-venture card. Ported from the approved mockup. */
+/* .phead, .back and .sec-h live in base.css */
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #1F8F5A; box-shadow: 0 0 0 4px color-mix(in oklab, #1F8F5A 22%, transparent); }
+
+.bstats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.bstats div { padding: 18px 18px 18px 0; }
+.bstats b { font: 400 40px/1 var(--display); display: block; margin-bottom: 6px; }
+.bstats span { color: var(--mute); font-size: 14px; }
+@media (max-width: 760px) { .bstats { grid-template-columns: 1fr 1fr; } }
+
+.biz { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 56px; }
+.entry { padding: 30px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 120px 1fr; gap: 20px; }
+.entry .label { padding-top: 10px; line-height: 1.5; }
+.entry h2 { font: 400 38px/1.05 var(--display); letter-spacing: -.02em; }
+.entry p { color: color-mix(in oklab, var(--ink) 80%, var(--bg)); margin-top: 12px; max-width: 58ch; }
+.links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+.links a { font-weight: 500; font-size: 14.5px; border-bottom: 1px solid var(--accent); color: var(--accent); }
+
+.oss { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.oss a { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--card); transition: border-color .2s; min-width: 0; }
+.oss a:hover { border-color: var(--accent); }
+.oss b { font: 500 14px var(--mono); display: block; overflow-wrap: anywhere; }
+.oss span { font-size: 13.5px; color: var(--mute); }
+
+.side { align-self: start; position: sticky; top: 100px; padding-top: 30px; display: grid; gap: 14px; }
+.venture { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--card); position: relative; overflow: hidden; }
+.venture .label { display: block; }
+.venture .label.live { position: absolute; top: 22px; right: 22px; display: inline-flex; }
+.venture h2 { font: 400 44px/1 var(--display); letter-spacing: -.02em; margin: 14px 0 10px; }
+.venture p { color: var(--mute); }
+.venture .soon { margin-top: 20px; display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 7px; border: 1px dashed var(--mute); color: var(--mute); cursor: not-allowed; font: 500 13px var(--mono); }
+
+@media (max-width: 900px) {
+  .biz { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 1fr; gap: 10px; }
+  .oss { grid-template-columns: 1fr; }
+  .side { position: static; padding-top: 0; margin-top: 30px; }
+}

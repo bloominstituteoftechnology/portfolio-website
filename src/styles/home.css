@@ -78,7 +78,7 @@ a.door:hover .door__go { transform: rotate(-45deg); }
 .door--tech h3 { font-family: var(--mono); font-weight: 500; font-size: 36px; letter-spacing: -.04em; }
 .door--tech .label { color: #858B94; }
 .door--tech .door__go { color: #B8F34A; }
-.door--tech .term { font: 12px/1.85 var(--mono); color: #858B94; margin-top: 22px; overflow-wrap: anywhere; }
+.door--tech .term { font: 12px/1.85 var(--mono); color: #858B94; margin-top: 22px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .door--tech .term i { color: #B8F34A; font-style: normal; }
 .door--biz { background: #F2ECE1; color: #1B1714; border: 1px solid #DCD2C2; }
 .door--biz h3 { font-family: var(--display); font-size: 48px; }
@@ -87,7 +87,7 @@ a.door:hover .door__go { transform: rotate(-45deg); }
 .door--biz .ledger { font: 400 14px/2.2 var(--display); border-top: 1px solid #DCD2C2; margin-top: 22px; }
 .door--biz .ledger div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #DCD2C2; }
 .door--soon { justify-content: flex-end; cursor: not-allowed; color: var(--mute); border: 1px dashed var(--line); filter: saturate(0); background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in oklab, var(--ink) 4%, transparent) 9px 10px), color-mix(in oklab, var(--ink) 3%, var(--bg)); }
-.door--soon h3 { font-family: var(--display); font-size: 34px; opacity: .5; }
+.door--soon h3 { font-family: var(--display); font-size: 34px; color: color-mix(in oklab, var(--ink) 70%, var(--bg)); }
 .door--soon .lock { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px dashed currentColor; opacity: .6; }
 @media (max-width: 900px) { .doors__grid { grid-template-columns: 1fr; } .door { min-height: 280px; } }
 @media (prefers-reduced-motion: reduce) { .door, .door__go { transition: none; } a.door:hover { transform: none; } a.door:hover .door__go { transform: none; } }

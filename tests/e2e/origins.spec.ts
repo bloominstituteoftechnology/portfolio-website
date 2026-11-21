@@ -15,7 +15,7 @@ test('timeline copy and stats', async ({ page }) => {
   const sec = page.locator('#origins');
   await expect(sec).toContainText('President, Phi Sigma Kappa');
   await expect(sec).toContainText('01 · Origins');
-  await expect(sec.locator('.atlas__stats')).toContainText('5cities');
+  await expect(sec.locator('.atlas__stats')).toContainText('5 cities');
   await expect(sec.locator('.now')).toHaveText('NOW');
   await expect(sec.locator('ol > li')).toHaveCount(5);
 });
