@@ -107,6 +107,19 @@ button.uno-card:focus-visible, .uno__swatch:focus-visible { outline: 3px solid v
 .uno [data-colour] { padding: 3px 8px; border-radius: 6px; color: #fff; display: inline-block; }
 .uno [data-colour][data-color="yellow"] { color: #1a1a1a; }
 
+.hang__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.hang__art { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.hang__word { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 6px; }
+.hang__ch { display: inline-grid; place-items: end center; width: 26px; height: 36px; border-bottom: 3px solid var(--ink); font: 600 24px/1.2 var(--mono, var(--sans)); color: var(--ink); }
+.hang__ch--miss { color: var(--accent); }
+.hang__hint { text-align: center; line-height: 1.5; margin-bottom: 14px; }
+.hang__keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.hang__key { min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 15px var(--sans); cursor: pointer; }
+.hang__key:hover:not([aria-disabled="true"]) { border-color: var(--accent); }
+.hang__key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hang__key[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.hang__key[data-state="hit"] { background: color-mix(in oklab, var(--accent) 30%, var(--card)); }
+
 @media (prefers-reduced-motion: reduce) {
   .pcard, .pcard__vis svg, .pcard__vis img, .hex__board polygon { transition: none; }
   button.uno-card:hover { transform: none; }

@@ -82,7 +82,16 @@ test.describe('hex', () => {
 
   test('missing game modules show the placeholder', async ({ page }) => {
     await page.goto('technical/');
-    await page.locator('.idx .pcard[data-play="hangman"]').click();
+    // a play key with no src/games/nope-ui.ts module
+    await page.evaluate(() => {
+      const a = document.createElement('a');
+      a.id = 'fake-game';
+      a.dataset.play = 'nope';
+      a.dataset.title = 'Nope';
+      a.href = '#';
+      document.querySelector('.idx')!.append(a);
+      a.click();
+    });
     await expect(page.locator('#tf-dialog')).toContainText('This game is not available right now.');
   });
 });
@@ -193,6 +202,79 @@ test.describe('uno', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#tf-dialog')).toBeHidden();
     await page.waitForTimeout(1500);
+    expect(errors).toEqual([]);
+  });
+});
+
+const openHangman = async (page: Page) => {
+  await page.goto('technical/');
+  await page.locator('.idx .pcard[data-play="hangman"]').click();
+  await expect(page.locator('#tf-dialog .hang__keys')).toBeVisible();
+};
+const key = (page: Page, l: string) => page.locator(`#tf-dialog .hang__key[data-k="${l}"]`);
+
+test.describe('hangman', () => {
+  test('shows hint, blanks and a full on-screen keyboard', async ({ page }) => {
+    await openHangman(page);
+    await expect(page.locator('#tf-dialog .hang__key')).toHaveCount(26);
+    await expect(page.locator('#tf-dialog [data-hint]')).toContainText('Hint:');
+    expect(await page.locator('#tf-dialog .hang__ch').count()).toBeGreaterThan(2);
+  });
+
+  test('typing a letter on the physical keyboard disables the matching key', async ({ page }) => {
+    await openHangman(page);
+    await expect(key(page, 'E')).toBeEnabled();
+    await page.keyboard.press('e');
+    await expect(key(page, 'E')).toBeDisabled();
+    await expect(page.locator('#tf-dialog [data-msg]')).toContainText(/^E is (not )?in the word/);
+  });
+
+  test('clicking an on-screen key guesses it', async ({ page }) => {
+    await openHangman(page);
+    await key(page, 'Q').click();
+    await expect(key(page, 'Q')).toBeDisabled();
+  });
+
+  test('six wrong guesses lose, reveal the word, and ignore further input', async ({ page }) => {
+    await page.addInitScript(() => (Math.random = () => 0)); // KINEMATICS
+    await openHangman(page);
+    for (const l of 'ZQXJWV') await page.keyboard.press(l);
+    await expect(page.locator('#tf-dialog [data-msg]')).toContainText('Out of guesses. The word was KINEMATICS.');
+    await page.keyboard.press('k');
+    await expect(key(page, 'K')).toBeDisabled();
+    await expect(key(page, 'K')).not.toHaveAttribute('data-state', /.+/); // the press was ignored
+    await expect(page.locator('#tf-dialog .hang__ch--miss')).toHaveCount(10);
+  });
+
+  test('a correct guess fills every occurrence and costs nothing; solving wins', async ({ page }) => {
+    await page.addInitScript(() => (Math.random = () => 0)); // KINEMATICS
+    await openHangman(page);
+    await page.keyboard.press('i');
+    await expect(page.locator('#tf-dialog .hang__ch', { hasText: 'I' })).toHaveCount(2);
+    await expect(page.locator('#tf-dialog [data-msg]')).toHaveText('I is in the word');
+    for (const l of 'KNEMATCS') await page.keyboard.press(l);
+    await expect(page.locator('#tf-dialog [data-msg]')).toContainText('You win. The word was KINEMATICS.');
+  });
+
+  test('modifier combos are ignored and Escape still closes the dialog', async ({ page }) => {
+    await openHangman(page);
+    await page.keyboard.press('Control+a');
+    await expect(page.locator('#tf-dialog .hang__key[aria-disabled="true"]')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#tf-dialog')).toBeHidden();
+  });
+
+  test('keys typed after closing do nothing and cause no error; New game resets', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await openHangman(page);
+    await page.keyboard.press('z');
+    await page.getByRole('button', { name: 'New game' }).click();
+    await expect(page.locator('#tf-dialog .hang__key[aria-disabled="true"]')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#tf-dialog')).toBeHidden();
+    await page.keyboard.press('a');
+    await page.waitForTimeout(200);
     expect(errors).toEqual([]);
   });
 });
