@@ -1,6 +1,6 @@
 export type Category = 'ai' | 'rl' | 'robotics' | 'algo' | 'data' | 'tools' | 'apps' | 'course';
 export type VisualKind =
-  | 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass' | 'td3'
+  | 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass' | 'td3' | 'library'
   | Exclude<Category, 'rl'>;
 export type FilterKey = 'all' | Category | 'co';
 
@@ -61,7 +61,7 @@ const INDEX: Raw[] = [
   { repo: me + 'market-motion', title: 'Market motion', desc: 'S&P 500 vs. crypto: volatility and time-series modelling.', tags: ['R'], cat: 'data' },
   { repo: me + 'tcg-dimensions', title: 'TCG dimensions', desc: 'Open dataset of card, sleeve and box dimensions with sources.', tags: ['Dataset', 'CC BY 4.0'], cat: 'data' },
   { repo: me + 'claude-issue-to-pr-template', title: 'Issue → PR pipeline', desc: 'GitHub Actions template where Claude Code turns issues into reviewed PRs.', tags: ['Python', 'CI'], cat: 'tools' },
-  { repo: me + 'ai-library', title: 'AI resource library', desc: 'Curated, searchable library of AI resources.', tags: ['TypeScript'], cat: 'tools' },
+  { repo: me + 'ai-library', title: 'AI resource library', desc: 'Curated, searchable library of AI resources.', tags: ['TypeScript'], visual: 'library', cat: 'tools' },
   { repo: me + 'hex-ai-cpu', title: 'Hex with AI', desc: 'Hex on a 7×7 board against an AI opponent. Playable right here.', tags: ['Java', 'Game AI'], cat: 'apps', play: 'hex', course: 'Hobart and William Smith' },
   { repo: me + 'hangman-networked', title: 'Networked hangman', desc: 'Hangman against a built-in word list, rebuilt for the web.', tags: ['Java', 'Sockets'], cat: 'apps', play: 'hangman', course: 'Hobart and William Smith' },
   { repo: me + 'simple-stock-tracking', title: 'Stock tracker', desc: 'Desktop stock-tracking app.', tags: ['JavaFX'], cat: 'apps', course: 'Hobart and William Smith' },

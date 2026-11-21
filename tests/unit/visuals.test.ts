@@ -4,7 +4,7 @@ import { renderVisual } from '../../src/visuals';
 import { PROJECTS, visualKindOf, type VisualKind } from '../../src/data/projects';
 
 const KINDS: VisualKind[] = [
-  'snn', 'acc', 'turtle', 'fin', 'box', 'arm', 'sysmod', 'dctrl', 'pylabs', 'compass', 'td3',
+  'snn', 'acc', 'turtle', 'fin', 'box', 'arm', 'sysmod', 'dctrl', 'pylabs', 'compass', 'td3', 'library',
   'ai', 'robotics', 'algo', 'data', 'tools', 'apps', 'course',
 ];
 const SIZES: [number, number][] = [[320, 168], [320, 180]];

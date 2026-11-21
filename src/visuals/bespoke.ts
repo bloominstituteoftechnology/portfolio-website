@@ -3,7 +3,7 @@ import { A, I, L, M, fl, grid, poly, st, txt, type Gen, type Pt } from './svg';
 
 const TINT = 'color-mix(in oklab, var(--accent) 12%, transparent)';
 
-export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'td3' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass'>, Gen> = {
+export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'td3' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass' | 'library'>, Gen> = {
   snn(r, W, H) {
     let o = grid(W, H);
     for (let row = 0; row < 9; row++) {
@@ -189,6 +189,25 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
     o += txt(232, 26, 'dfs(graph, 0)') + txt(232, 42, 'stack', M);
     [6, 2].forEach((n, i) => (o += `<rect x="232" y="${52 + i * 24}" width="70" height="20" rx="3" ${st(I, 1.1)}/>` + txt(240, 66 + i * 24, `node ${n}`, I, 8.5)));
     o += txt(232, 118, 'visited 5 / 8', A) + txt(232, 134, 'O(V + E)');
+    return o;
+  },
+  library(_r, W, H) {
+    let o = `<rect x="12" y="10" width="${W - 24}" height="22" rx="5" ${st(L, 1, 'none')}/>`;
+    o += txt(20, 25, '⌕ reinforcement learning', I) + txt(W - 76, 25, '128 results');
+    const chips: [string, number][] = [['Papers', 46], ['Courses', 56], ['Tools', 44], ['Datasets', 60]];
+    let cx = 12;
+    chips.forEach(([c, w], i) => {
+      o += `<rect x="${cx}" y="40" width="${w}" height="16" rx="8" ${st(i === 0 ? A : L, 1, i === 0 ? TINT : 'none')}/>` + txt(cx + 8, 52, c, i === 0 ? A : M);
+      cx += w + 6;
+    });
+    const rows: [string, string, boolean][] = [['Attention Is All You Need', 'PAPER', true], ['Spinning Up in Deep RL', 'COURSE', false], ['Hugging Face Course', 'COURSE', false]];
+    rows.forEach(([t, tag, saved], i) => {
+      const y = 64 + i * 34;
+      o += `<rect x="12" y="${y}" width="${W - 24}" height="28" rx="5" ${st(saved ? A : L, 1, 'var(--card)')}/>`;
+      o += txt(22, y + 17, t, I) + txt(W - 88, y + 17, tag, saved ? A : M);
+      const bx = W - 34, by = y + 8;
+      o += `<path d="M${bx} ${by}h10v13l-5-3.5-5 3.5z" ${st(saved ? A : M, 1.2, saved ? A : 'none')}/>`;
+    });
     return o;
   },
   compass(_r, W, H) {

@@ -29,7 +29,7 @@ const last = PLACES.length - 1;
     <ol class="atlas__list">
       {PLACES.map((p, i) => (
         <li>
-          <button type="button" class="atlas__row" data-i={i} aria-label={`${String(i + 1).padStart(2, '0')} ${p.name} ${p.detail} ${p.years}${p.now ? ' NOW' : ''}`} aria-pressed={i === last ? 'true' : 'false'}>
+          <button type="button" class="atlas__row" data-i={i} aria-pressed={i === last ? 'true' : 'false'}>
             <span class="n">{String(i + 1).padStart(2, '0')}</span>
             <span><b>{p.name}</b><small>{p.detail}</small></span>
             {LOGOS[p.name] && (

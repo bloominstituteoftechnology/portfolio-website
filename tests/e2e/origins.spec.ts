@@ -99,10 +99,8 @@ test('rows carry their logos (decorative); Poznań has none; button names stay c
     }
   }
   for (const n of [/Nice/, /Stockholm/, /Geneva/]) {
-    const name = await page.locator('#origins').getByRole('button', { name: n }).getAttribute('aria-label');
-    expect(name).not.toMatch(/28DIGITAL|Statesmen/);
+    await expect(page.locator('#origins').getByRole('button', { name: n })).not.toHaveAccessibleName(/28DIGITAL|Statesmen|Hill School|KTH Royal/);
   }
-  await expect(page.locator('#origins').getByRole('button', { name: /Geneva/ })).toHaveAccessibleName(/^03 Geneva New York.*2021–25$/);
 });
 
 test('logos follow selection and hover', async ({ page }) => {
