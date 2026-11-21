@@ -5,8 +5,11 @@ document.addEventListener('click', (e) => {
   try {
     const link = (e.target as Element | null)?.closest?.('[data-morph]');
     if (!link) return;
-    // Keyboard activation reports 0,0: skip so the reveal centres.
-    if (e.clientX === 0 && e.clientY === 0) return;
+    // Keyboard (0,0) and modified clicks: drop any stale point so the reveal centres.
+    if ((e.clientX === 0 && e.clientY === 0) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+      sessionStorage.removeItem(KEY);
+      return;
+    }
     sessionStorage.setItem(KEY, JSON.stringify({ x: e.clientX, y: e.clientY }));
   } catch {
     /* storage unavailable: reveal from the centre */

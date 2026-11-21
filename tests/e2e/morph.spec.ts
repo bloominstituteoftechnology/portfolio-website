@@ -41,5 +41,6 @@ test('phone nav fits at 360px', async ({ page }) => {
   await page.goto('');
   for (const n of ['Home', 'Technical', 'Business'])
     await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: n, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /get in touch|contact/i }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
