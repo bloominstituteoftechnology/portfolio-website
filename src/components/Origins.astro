@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import { PLACES } from '../data/places';
 import hill from '../assets/logos/hill.png';
-import hws from '../assets/logos/hws.png';
+import hobart from '../assets/logos/hobart.png';
 import polytech from '../assets/logos/polytech.png';
 import kth from '../assets/logos/kth.svg';
 import digital28 from '../assets/logos/28digital.png';
 
 const LOGOS: Record<string, { src: ImageMetadata; alt: string }[]> = {
   Pottstown: [{ src: hill, alt: 'The Hill School' }],
-  Geneva: [{ src: hws, alt: 'Hobart and William Smith Colleges' }],
+  Geneva: [{ src: hobart, alt: 'Hobart College Statesmen' }],
   Nice: [{ src: polytech, alt: 'Polytech Nice-Sophia' }, { src: digital28, alt: '28DIGITAL (EIT)' }],
   Stockholm: [{ src: kth, alt: 'KTH Royal Institute of Technology' }, { src: digital28, alt: '28DIGITAL (EIT)' }],
 };

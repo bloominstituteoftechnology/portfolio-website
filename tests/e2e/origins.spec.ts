@@ -80,7 +80,7 @@ test('globe canvas is an img and a failed land fetch does not break the page', a
 
 const LOGO_ALTS: Record<number, string[]> = {
   1: ['The Hill School'],
-  2: ['Hobart and William Smith Colleges'],
+  2: ['Hobart College Statesmen'],
   3: ['Polytech Nice-Sophia', '28DIGITAL (EIT)'],
   4: ['KTH Royal Institute of Technology', '28DIGITAL (EIT)'],
 };
