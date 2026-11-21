@@ -3,7 +3,7 @@ import { A, I, L, M, fl, grid, poly, st, txt, type Gen, type Pt } from './svg';
 
 const TINT = 'color-mix(in oklab, var(--accent) 12%, transparent)';
 
-export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'td3' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass' | 'library'>, Gen> = {
+export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin' | 'box' | 'td3' | 'arm' | 'sysmod' | 'dctrl' | 'pylabs' | 'compass' | 'library' | 'hex' | 'uno' | 'hangman'>, Gen> = {
   snn(r, W, H) {
     let o = grid(W, H);
     for (let row = 0; row < 9; row++) {
@@ -208,6 +208,70 @@ export const BESPOKE: Record<Extract<VisualKind, 'snn' | 'acc' | 'turtle' | 'fin
       const bx = W - 34, by = y + 8;
       o += `<path d="M${bx} ${by}h10v13l-5-3.5-5 3.5z" ${st(saved ? A : M, 1.2, saved ? A : 'none')}/>`;
     });
+    return o;
+  },
+  hex(_r, W, H) {
+    let o = '';
+    const N = 7, s = 12, cx0 = 96, cy0 = 38;
+    const ctr = (c: number, r: number): Pt => [cx0 + s * 1.732 * (c + r / 2), cy0 + s * 1.5 * r];
+    const hexPath = (x: number, y: number, k = s - 1) =>
+      'M' + [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i - Math.PI / 6; return `${(x + k * Math.cos(a)).toFixed(1)} ${(y + k * Math.sin(a)).toFixed(1)}`; }).join('L') + 'z';
+    const mine = new Set(['3,0', '3,1', '2,2', '3,2', '2,3', '2,4', '2,5']);
+    const ai = new Set(['4,2', '4,3', '3,3', '3,4', '1,4']);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const [x, y] = ctr(c, r), k = `${c},${r}`;
+      const f = mine.has(k) ? A : ai.has(k) ? I : 'var(--card)';
+      o += `<path d="${hexPath(x, y)}" ${st(L, 0.9, f)}/>`;
+    }
+    const tl = ctr(0, 0), tr = ctr(N - 1, 0), bl = ctr(0, N - 1), br = ctr(N - 1, N - 1);
+    o += `<line x1="${tl[0] - 8}" y1="${tl[1] - 16}" x2="${tr[0] + 8}" y2="${tr[1] - 16}" ${st(A, 3)}/>`;
+    o += `<line x1="${bl[0] - 8}" y1="${bl[1] + 16}" x2="${br[0] + 8}" y2="${br[1] + 16}" ${st(A, 3)}/>`;
+    o += `<line x1="${tl[0] - 18}" y1="${tl[1] - 10}" x2="${bl[0] - 18}" y2="${bl[1] + 10}" ${st(I, 3)}/>`;
+    o += `<line x1="${tr[0] + 18}" y1="${tr[1] - 10}" x2="${br[0] + 18}" y2="${br[1] + 10}" ${st(I, 3)}/>`;
+    o += txt(12, 20, 'YOUR MOVE', A) + txt(12, H - 12, '7×7 · Hex');
+    return o;
+  },
+  uno(_r, W, H) {
+    const RED = '#b3261e', YEL = '#e9b920', GRN = '#1e7a42', BLU = '#2f6fd1';
+    let o = '';
+    const card = (x: number, y: number, c: string, t: string, rot = 0, tc = '#fff') =>
+      `<g transform="rotate(${rot} ${x + 18} ${y + 26})"><rect x="${x}" y="${y}" width="36" height="52" rx="5" style="fill:${c};stroke:var(--card);stroke-width:1.5"/>` +
+      `<text x="${x + 18 - t.length * 3.6}" y="${y + 31}" style="font:700 12px 'JetBrains Mono',monospace;fill:${tc}">${t}</text></g>`;
+    o += txt(16, 20, 'ACTIVE COLOUR · GREEN', GRN);
+    for (let i = 2; i >= 0; i--) o += `<rect x="${24 + i * 3}" y="${34 + i * 3}" width="36" height="52" rx="5" ${st(I, 1.2, 'var(--card)')}/>`;
+    o += `<rect x="30" y="40" width="24" height="40" rx="4" ${st(M, 1, 'none', 'stroke-dasharray:3 2')}/>`;
+    o += card(84, 34, GRN, '7');
+    o += txt(132, 56, 'draw'.padEnd(4), M) + txt(132, 70, 'discard', M);
+    const hand: [string, string, string?][] = [[RED, 'R'], [YEL, 'Y', '#1a1a1a'], [GRN, 'G'], [BLU, 'B'], ['wild', '+4']];
+    hand.forEach(([c, t, tc], i) => {
+      const x = 90 + i * 34, y = 100 + Math.abs(i - 2) * 3, rot = (i - 2) * 7;
+      if (c === 'wild') {
+        o += `<g transform="rotate(${rot} ${x + 18} ${y + 26})"><rect x="${x}" y="${y}" width="36" height="52" rx="5" style="fill:#222;stroke:var(--card);stroke-width:1.5"/>` +
+          `<path d="M${x + 18} ${y + 26}V${y}h13a5 5 0 0 1 5 5v21z" style="fill:${RED}"/><path d="M${x + 18} ${y + 26}H${x + 36}v21a5 5 0 0 1-5 5H${x + 18}z" style="fill:${YEL}"/><path d="M${x + 18} ${y + 26}V${y + 52}H${x + 5}a5 5 0 0 1-5-5V${y + 26}z" style="fill:${GRN}"/><path d="M${x + 18} ${y + 26}H${x}V${y + 5}a5 5 0 0 1 5-5H${x + 18}z" style="fill:${BLU}"/></g>`;
+      } else o += card(x, y, c, t, rot, tc);
+    });
+    o += txt(16, H - 12, 'your hand · 5');
+    return o;
+  },
+  hangman(_r, W, H) {
+    let o = '';
+    o += `<path d="M30 148h80M50 148V30h62v16" ${st(I, 2.4)}/>`;
+    o += `<circle cx="112" cy="58" r="12" ${st(I, 2)}/><path d="M112 70v34M112 78l-14 14M112 78l14 14" ${st(I, 2)}/>`;
+    o += `<path d="M112 104l-12 22" ${st(M, 2, 'none', 'stroke-dasharray:3 3')}/>`;
+    const word = ['P', '_', 'T', 'H', '_', 'N'];
+    word.forEach((c, i) => {
+      const x = 156 + i * 24;
+      o += txt(x + 4, 66, c === '_' ? ' ' : c, I, 18) + `<line x1="${x}" y1="72" x2="${x + 17}" y2="72" ${st(I, 1.6)}/>`;
+    });
+    o += txt(156, 36, 'HINT · A SNAKE', M);
+    const keys: [string, string][] = [['A', 'miss'], ['E', 'miss'], ['T', 'hit'], ['O', ''], ['I', ''], ['S', ''], ['R', ''], ['L', '']];
+    keys.forEach(([k, state], i) => {
+      const x = 156 + (i % 4) * 36, y = 92 + Math.floor(i / 4) * 26;
+      const col = state === 'hit' ? A : state === 'miss' ? M : I;
+      o += `<rect x="${x}" y="${y}" width="30" height="20" rx="4" ${st(state === 'hit' ? A : L, 1.2, state === 'hit' ? TINT : 'var(--card)')}/>` + txt(x + 12, y + 14, k, col);
+      if (state === 'miss') o += `<line x1="${x + 4}" y1="${y + 16}" x2="${x + 26}" y2="${y + 4}" ${st(M, 1)}/>`;
+    });
+    o += txt(156, H - 12, '4 of 6 lives gone', M);
     return o;
   },
   compass(_r, W, H) {
