@@ -66,9 +66,8 @@
 @media (max-width: 900px) {
   .atlas__row { grid-template-columns: 30px 1fr auto; }
   .atlas__row .yr { grid-column: 3; grid-row: 1; }
-  .atlas__row .logos { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; margin-top: 4px; }
-}
-@media (max-width: 900px) {
+  .atlas__row .logos { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; margin-top: 4px; display: none; }
+  .atlas__row[aria-pressed="true"] .logos { display: flex; }
   .atlas, .sec-head { grid-template-columns: 1fr; }
   .sec-head > p { justify-self: start; }
   .atlas__globe { border-right: 0; border-bottom: 1px solid var(--line); min-height: 420px; }

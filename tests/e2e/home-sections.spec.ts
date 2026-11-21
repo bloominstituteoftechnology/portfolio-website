@@ -56,6 +56,7 @@ test('beyond the work', async ({ page }) => {
   await expect(sec).toContainText('03 · Beyond the work');
   await expect(sec.locator('article')).toHaveCount(4);
   for (const t of ['Treasurer, then president', '$2,500+', 'Real grants', 'NCAA D-III squash']) await expect(sec).toContainText(t);
+  await expect(sec).toContainText('Treasurer for two years, then president for one');
   await expect(sec).toContainText('Raised by the whole chapter');
   await expect(sec).toContainText('Sport · Hobart');
   await expect(sec).toContainText('freshman and senior years');

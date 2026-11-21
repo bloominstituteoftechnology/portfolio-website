@@ -78,22 +78,31 @@ test('globe canvas is an img and a failed land fetch does not break the page', a
   expect(errors).toEqual([]);
 });
 
-const LOGO_ALTS: Record<number, string[]> = {
-  1: ['The Hill School'],
-  2: ['Hobart College Statesmen'],
-  3: ['Polytech Nice-Sophia', '28DIGITAL (EIT)'],
-  4: ['KTH Royal Institute of Technology', '28DIGITAL (EIT)'],
+const LOGOS: Record<number, string[]> = {
+  1: ['hill'],
+  2: ['hobart'],
+  3: ['polytech', '28digital'],
+  4: ['kth', '28digital'],
 };
 
-test('rows carry their logos; Poznań has none', async ({ page }) => {
+test('rows carry their logos (decorative); Poznań has none; button names stay clean', async ({ page }) => {
   await page.goto('');
   const rows = page.locator('#origins .atlas__row');
   await expect(rows.nth(0).locator('img')).toHaveCount(0);
-  for (const [i, alts] of Object.entries(LOGO_ALTS)) {
+  for (const [i, ids] of Object.entries(LOGOS)) {
     const imgs = rows.nth(Number(i)).locator('img');
-    await expect(imgs).toHaveCount(alts.length);
-    for (const [k, alt] of alts.entries()) await expect(imgs.nth(k)).toHaveAttribute('alt', alt);
+    await expect(imgs).toHaveCount(ids.length);
+    for (const [k, id] of ids.entries()) {
+      await expect(imgs.nth(k)).toHaveAttribute('data-logo', id);
+      await expect(imgs.nth(k)).toHaveAttribute('aria-hidden', 'true');
+      await expect(imgs.nth(k)).toHaveAttribute('alt', '');
+    }
   }
+  for (const n of [/Nice/, /Stockholm/, /Geneva/]) {
+    const name = await page.locator('#origins').getByRole('button', { name: n }).getAttribute('aria-label');
+    expect(name).not.toMatch(/28DIGITAL|Statesmen/);
+  }
+  await expect(page.locator('#origins').getByRole('button', { name: /Geneva/ })).toHaveAccessibleName(/^03 Geneva New York.*2021–25$/);
 });
 
 test('logos follow selection and hover', async ({ page }) => {
