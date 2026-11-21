@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Ticker from '../components/Ticker.astro';
 import Origins from '../components/Origins.astro';
+import Doors from '../components/Doors.astro';
+import Beyond from '../components/Beyond.astro';
 import { TICKER } from '../data/ticker';
 import { CONTACT } from '../data/site';
 import '../styles/home.css';
@@ -30,6 +32,8 @@ import '../styles/home.css';
       </div>
     </section>
     <Origins />
+    <Doors />
+    <Beyond />
   </main>
   <script>
     import { mountTicker } from '../scripts/ticker';

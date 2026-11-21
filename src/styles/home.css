@@ -58,3 +58,46 @@
   .atlas__globe { border-right: 0; border-bottom: 1px solid var(--line); min-height: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { .atlas__row, .atlas__row::before { transition: none; } }
+
+/* work doors */
+.doors { margin-top: 112px; }
+.doors__head { margin-bottom: 20px; }
+.doors__head .label { margin-bottom: 14px; }
+.doors__head h2 { font: var(--dw) clamp(36px, 4.6vw, 56px)/1 var(--display); letter-spacing: var(--dtrack); }
+.doors__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.door { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; padding: 30px; border-radius: 14px; overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+a.door { cursor: pointer; }
+a.door:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(0,0,0,.45); }
+a.door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.door h3 { font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.02em; }
+.door p { font-size: 14.5px; max-width: 36ch; opacity: .78; margin-top: 14px; line-height: 1.6; }
+.door__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+.door__go { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid currentColor; transition: transform .4s var(--ease); }
+a.door:hover .door__go { transform: rotate(-45deg); }
+.door--tech { background: #0A0B0D; color: #E7E9EC; background-image: radial-gradient(#1F2329 1px, transparent 1px); background-size: 18px 18px; }
+.door--tech h3 { font-family: var(--mono); font-weight: 500; font-size: 36px; letter-spacing: -.04em; }
+.door--tech .label { color: #858B94; }
+.door--tech .door__go { color: #B8F34A; }
+.door--tech .term { font: 12px/1.85 var(--mono); color: #858B94; margin-top: 22px; overflow-wrap: anywhere; }
+.door--tech .term i { color: #B8F34A; font-style: normal; }
+.door--biz { background: #F2ECE1; color: #1B1714; border: 1px solid #DCD2C2; }
+.door--biz h3 { font-family: var(--display); font-size: 48px; }
+.door--biz .label { color: #73685C; }
+.door--biz .door__go { color: #7A2430; }
+.door--biz .ledger { font: 400 14px/2.2 var(--display); border-top: 1px solid #DCD2C2; margin-top: 22px; }
+.door--biz .ledger div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #DCD2C2; }
+.door--soon { justify-content: flex-end; cursor: not-allowed; color: var(--mute); border: 1px dashed var(--line); filter: saturate(0); background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in oklab, var(--ink) 4%, transparent) 9px 10px), color-mix(in oklab, var(--ink) 3%, var(--bg)); }
+.door--soon h3 { font-family: var(--display); font-size: 34px; opacity: .5; }
+.door--soon .lock { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px dashed currentColor; opacity: .6; }
+@media (max-width: 900px) { .doors__grid { grid-template-columns: 1fr; } .door { min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .door, .door__go { transition: none; } a.door:hover { transform: none; } a.door:hover .door__go { transform: none; } }
+
+/* beyond the work */
+.beyond { margin-top: 96px; }
+.beyond__grid { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.beyond__grid article { padding: 20px 22px 6px 0; border-right: 1px solid var(--line); margin-right: 22px; }
+.beyond__grid article:last-child { border-right: 0; margin-right: 0; }
+.beyond__grid b { display: block; font: var(--dw) 34px/1.05 var(--display); letter-spacing: -.01em; margin: 14px 0 10px; }
+.beyond__grid p { color: var(--mute); font-size: 14.5px; }
+@media (max-width: 900px) { .beyond__grid { grid-template-columns: 1fr 1fr; } .beyond__grid article:nth-child(2) { border-right: 0; margin-right: 0; } }
+@media (max-width: 560px) { .beyond__grid { grid-template-columns: 1fr; } .beyond__grid article { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; } }
