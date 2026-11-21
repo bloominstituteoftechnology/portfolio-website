@@ -5,7 +5,7 @@ interface Props { current: 'home' | 'tech' | 'biz' }
 const { current } = Astro.props;
 const links = [
   { world: 'home', label: 'Home', href: url('/') },
-  { world: 'tech', label: 'Technical', href: url('/technical/') },
+  { world: 'tech', label: 'Tech', href: url('/technical/') },
   { world: 'biz', label: 'Business', href: url('/business/') },
 ] as const;
 ---

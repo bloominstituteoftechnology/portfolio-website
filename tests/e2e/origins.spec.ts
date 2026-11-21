@@ -77,3 +77,54 @@ test('globe canvas is an img and a failed land fetch does not break the page', a
   await expect(page.locator('#origins .atlas__row').nth(2)).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
+
+const LOGO_ALTS: Record<number, string[]> = {
+  1: ['The Hill School'],
+  2: ['Hobart and William Smith Colleges'],
+  3: ['Polytech Nice-Sophia', '28DIGITAL (EIT)'],
+  4: ['KTH Royal Institute of Technology', '28DIGITAL (EIT)'],
+};
+
+test('rows carry their logos; Poznań has none', async ({ page }) => {
+  await page.goto('');
+  const rows = page.locator('#origins .atlas__row');
+  await expect(rows.nth(0).locator('img')).toHaveCount(0);
+  for (const [i, alts] of Object.entries(LOGO_ALTS)) {
+    const imgs = rows.nth(Number(i)).locator('img');
+    await expect(imgs).toHaveCount(alts.length);
+    for (const [k, alt] of alts.entries()) await expect(imgs.nth(k)).toHaveAttribute('alt', alt);
+  }
+});
+
+test('logos follow selection and hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('');
+  const rows = page.locator('#origins .atlas__row');
+  await rows.nth(0).scrollIntoViewIfNeeded();
+  const op = (i: number) => rows.nth(i).locator('.logos').evaluate((e) => Number(getComputedStyle(e).opacity));
+  // Stockholm is selected on load; Geneva is neither selected nor hovered
+  await expect.poll(() => op(4)).toBeGreaterThan(0.3);
+  await expect.poll(() => op(2)).toBeLessThan(0.1);
+  await rows.nth(2).hover();
+  await expect.poll(() => op(2)).toBeGreaterThan(0.3);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => op(2)).toBeLessThan(0.1);
+  await rows.nth(2).click();
+  await page.mouse.move(2, 2);
+  await expect.poll(() => op(2)).toBeGreaterThan(0.3);
+  await expect.poll(() => op(4)).toBeLessThan(0.1);
+});
+
+test('logos do not overflow at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('');
+  await page.locator('#origins .atlas__list').scrollIntoViewIfNeeded();
+  const rows = page.locator('#origins .atlas__row');
+  await rows.nth(3).click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const inside = await rows.nth(3).evaluate((r) => {
+    const rr = r.getBoundingClientRect();
+    return [...r.querySelectorAll('img')].every((i) => { const b = i.getBoundingClientRect(); return b.right <= rr.right + 0.5 && b.left >= rr.left - 0.5; });
+  });
+  expect(inside).toBe(true);
+});

@@ -10,7 +10,7 @@ const coauthored = PROJECTS.filter((p) => p.coauthor).length;
   <div class="doors__head"><div><p class="label">02 · Work</p><h2 id="work-h">Two sides of the work</h2></div></div>
   <div class="doors__grid">
     <a class="door door--tech" href={url('/technical/')} data-morph>
-      <div><span class="label">Technical</span>
+      <div><span class="label">Tech</span>
         <div class="term" aria-hidden="true">$ ls ~/work<br />{SHOWN_A.map((n, i) => <><i>{n}</i>{i < SHOWN_A.length - 1 ? '  ' : ''}</>)}<br />{SHOWN_B.map((n) => <><i>{n}</i>{'  '}</>)}+{more}</div></div>
       <div><h3>Engineering</h3><p>Robotics, reinforcement learning, spiking networks and AI agents, plus a research paper in progress at KTH.</p>
         <div class="door__foot"><span class="label">{PROJECTS.length} projects · {coauthored} co-authored</span><span class="door__go" aria-hidden="true">→</span></div></div>

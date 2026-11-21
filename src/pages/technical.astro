@@ -11,7 +11,7 @@ const coauthored = PROJECTS.filter((p) => p.coauthor).length;
 const keys = FILTERS.map((f) => f.key);
 const count = (k: (typeof keys)[number]) => PROJECTS.filter((p) => matchesFilter(p, k)).length;
 ---
-<Base world="tech" title="Technical | Tytus Felbor" description="Engineering projects by Tytus Felbor: research, robotics and AI.">
+<Base world="tech" title="Tech | Tytus Felbor" description="Engineering projects by Tytus Felbor: research, robotics and AI.">
   <script is:inline slot="head" define:vars={{ keys }}>
     // Filter before first paint (CSS keyed on html[data-f]) so the page height already matches when the browser restores scroll.
     (function () {

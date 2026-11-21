@@ -83,10 +83,10 @@ How the theme switching works (Tytus picked the first):
 | Route | Theme | Sections |
 |---|---|---|
 | `/` | Home | Hero (rotating lines) → 01 Origins (globe + timeline) → 02 Work (three doors) → 03 Beyond the work → Contact |
-| `/technical/` | Technical | Header + stats → Featured (6) → Index (all 38, filterable) → Contact |
+| `/technical/` | Tech | Header + stats → Featured (6) → Index (all 38, filterable) → Contact |
 | `/business/` | Business | Header + stats → Daedal Studio → What we gave away → current venture card → Contact |
 
-Nav on every page: name (links home) · Home · Technical · Business · "Get in touch" button (scrolls to the
+Nav on every page: name (links home) · Home · Tech · Business (the label is "Tech"; the URL stays `/technical/`) · "Get in touch" button (scrolls to the
 contact block on the current page, without changing the route).
 
 ## 6. Design system
@@ -127,13 +127,13 @@ The three themes are CSS custom-property sets, chosen by `data-world` on `<html>
 - Top row: a status label "Tytus Felbor · Stockholm · KTH" with a green dot, and "Engineer & founder" on the right.
 - Two rotating lines, each with a chip on the left. Each phrase slides up every 2.8s, and the second line
   runs 1.4s behind the first.
-  - Tech line, in order: (AI) Spiking neural networks. · (TECH) Gesture-driven robots. · (AI) Deep
+  - Tech line, in order: (AI) Spiking neural networks. · (ROBOTICS) Gesture-driven robots. · (AI) Deep
     reinforcement learning. · (AI) AI agents that open pull requests. · (TECH) Autonomous systems. ·
-    (AI) Multi-agent finance systems. · (TECH) Embedded AI.
+    (AI) Multi-agent finance systems. · (AI) Embedded AI.
   - Business line, in order: (BUSINESS) An EIT Digital–backed startup. · (BUSINESS) A team across three
     countries. · (IMPACT) $2,500 for the Boys & Girls Club. · (BUSINESS) 28DIGITAL / EIT Digital VIP. ·
     (IMPACT) Grant-making with real money. · (BUSINESS) A sports-broadcast startup.
-  - Business phrases are italic and muted. Tech chips use the accent colour.
+  - Business phrases are italic and muted. Tech chips (AI, TECH, ROBOTICS) use the accent colour.
   - **A phrase must never be clipped.** Any phrase wider than its row shrinks to fit, recalculated on resize
     and once the fonts have loaded. On phones the phrases wrap instead. Daedal is described as a startup,
     never a studio, though its name stays "Daedal Studio".
@@ -146,12 +146,16 @@ move changed what I build, who I build it with and how I think about it."
   rotate · click a city").
 - Right: the timeline list. Clicking a row turns the globe to that city. Clicking a city on the globe
   highlights its row.
-  1. Poznań, 2002–18: Poland · where it starts
+  1. Poznań, 2002–18: Poland · where it started
   2. Pottstown, 2018–21: Pennsylvania · The Hill School
   3. Geneva, 2021–25: New York · Hobart and William Smith · BA Computer Science, minor in Art History ·
      President, Phi Sigma Kappa · D-III squash
   4. Nice, 2025–26: France · Polytech Nice-Sophia · M.Sc. Robotics, EIT Digital year 1
   5. Stockholm, 2026– (NOW badge): Sweden · KTH · M.Sc. Autonomous Systems · co-founding
+- Logos sit at the right end of each row, hidden until the row is hovered or focused, and always shown for the
+  selected row (on phones: selected row only, in a reserved line, so nothing shifts). Muted: greyscale, reduced
+  opacity, multiply blend. Pottstown: The Hill School. Geneva: Hobart and William Smith Colleges. Nice:
+  Polytech Nice-Sophia + 28DIGITAL. Stockholm: KTH + 28DIGITAL. Poznań: none. Credits in the README.
 
 **Globe.** Port `globe.js` from the mockup:
 - Canvas 2D in custom orthographic 3D. Land is drawn as dots, sampled from world-atlas `land-110m`
@@ -177,10 +181,14 @@ move changed what I build, who I build it with and how I think about it."
 
 **03 · Beyond the work.** Heading "Leadership, service, sport". Side text: "What four years at Hobart and
 William Smith looked like outside the classroom." Four columns: label, big figure, one line each:
-- Leadership 2022–25: Treasurer, then president
-- Service Oct 2024: $2,500+ (Turkey Trot, Boys & Girls Club)
+- Leadership 2022–25: Treasurer, then president. A large faint Phi Sigma Kappa badge sits behind the text.
+- Service Oct 2024: $2,500+. "Raised by the whole chapter for the Boys & Girls Club through our Turkey Trot,
+  during my year as president."
 - Philanthropy Spring 2025: Real grants (RCOL 159, *Nonprofit, Philanthropy & Impact*)
-- Sport 2021–25: NCAA D-III squash
+- Sport · Hobart: NCAA D-III squash. "Played for the Hobart squash team in my freshman and senior years."
+  A faint line-drawn squash racket and ball sits behind the text.
+
+The watermarks are decorative (`aria-hidden`, about 7% opacity, cropped by the column edge).
 
 Leave out the chapter's name: Tytus said "Trident", but his records say "Psi Triton".
 

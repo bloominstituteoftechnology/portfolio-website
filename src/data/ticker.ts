@@ -3,12 +3,12 @@ export type TickerEntry = [chip: string, phrase: string];
 export const TICKER: { tech: TickerEntry[]; business: TickerEntry[] } = {
   tech: [
     ['AI', 'Spiking neural networks.'],
-    ['TECH', 'Gesture-driven robots.'],
+    ['ROBOTICS', 'Gesture-driven robots.'],
     ['AI', 'Deep reinforcement learning.'],
     ['AI', 'AI agents that open pull requests.'],
     ['TECH', 'Autonomous systems.'],
     ['AI', 'Multi-agent finance systems.'],
-    ['TECH', 'Embedded AI.'],
+    ['AI', 'Embedded AI.'],
   ],
   business: [
     ['BUSINESS', 'An EIT Digital–backed startup.'],

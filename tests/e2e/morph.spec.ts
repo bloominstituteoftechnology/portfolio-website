@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('nav click swaps theme, back restores it', async ({ page }) => {
   await page.goto('');
-  await page.getByRole('link', { name: 'Technical', exact: true }).click();
+  await page.getByRole('link', { name: 'Tech', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'tech');
   await page.goBack();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'home');
@@ -15,7 +15,7 @@ test('no console errors during navigation', async ({ page }) => {
   await page.goto('');
   await page.getByRole('link', { name: 'Business', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'biz');
-  await page.getByRole('link', { name: 'Technical', exact: true }).click();
+  await page.getByRole('link', { name: 'Tech', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'tech');
   await page.goBack();
   await expect(page.locator('html')).toHaveAttribute('data-world', 'biz');
@@ -39,7 +39,7 @@ test('view-transition rule present', async ({ page, request }) => {
 test('phone nav fits at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('');
-  for (const n of ['Home', 'Technical', 'Business'])
+  for (const n of ['Home', 'Tech', 'Business'])
     await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: n, exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /get in touch|contact/i }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -54,7 +54,7 @@ test.describe('reveal origin', () => {
     }));
 
   for (const [from, to, world] of [
-    ['', 'Technical', 'tech'],
+    ['', 'Tech', 'tech'],
     ['technical/', 'Home', 'home'],
     ['', 'Business', 'biz'],
   ] as const)
@@ -69,7 +69,7 @@ test.describe('reveal origin', () => {
 
   test('back after a click navigation reveals from the centre', async ({ page }) => {
     await page.goto('');
-    await page.locator('.nav__links').getByRole('link', { name: 'Technical', exact: true }).click();
+    await page.locator('.nav__links').getByRole('link', { name: 'Tech', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'tech');
     await page.goBack();
     await expect(page.locator('html')).toHaveAttribute('data-world', 'home');

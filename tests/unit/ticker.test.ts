@@ -12,6 +12,12 @@ describe('TICKER', () => {
     expect(TICKER.tech).toHaveLength(7);
     expect(TICKER.tech[3][1]).toBe('AI agents that open pull requests.');
   });
+  it('chips: robots are ROBOTICS, embedded AI is AI, autonomous systems stays TECH', () => {
+    const chip = (phrase: string) => TICKER.tech.find((e) => e[1] === phrase)?.[0];
+    expect(chip('Gesture-driven robots.')).toBe('ROBOTICS');
+    expect(chip('Embedded AI.')).toBe('AI');
+    expect(chip('Autonomous systems.')).toBe('TECH');
+  });
   it('business has 6 entries with no banned copy', () => {
     expect(TICKER.business).toHaveLength(6);
     const all = TICKER.business.map((e) => e.join(' ')).join('|');

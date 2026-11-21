@@ -15,6 +15,10 @@ for (const [name, file] of Object.entries(ROUTES)) {
       }
       expect(text).not.toMatch(/Substack post/i);
       expect(text).not.toMatch(/\ba studio\b|-backed studio/i);
+      if (name === 'home') {
+        expect(html).not.toContain('Four seasons');
+        expect(html).not.toContain('bring back');
+      }
       if (name === 'technical') {
         const stats = text.match(/\d+\s+projects[\s\S]{0,120}?paper in progress/)?.[0] ?? '';
         expect(stats).not.toMatch(/languages/i);

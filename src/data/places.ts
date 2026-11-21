@@ -5,7 +5,7 @@ export type Place = {
 };
 
 export const PLACES: Place[] = [
-  { name: 'Poznań', lat: 52.4064, lon: 16.9252, labelDir: [1, 1], years: '2002–18', detail: 'Poland · where it starts' },
+  { name: 'Poznań', lat: 52.4064, lon: 16.9252, labelDir: [1, 1], years: '2002–18', detail: 'Poland · where it started' },
   { name: 'Pottstown', lat: 40.2454, lon: -75.6496, labelDir: [-1, 1], years: '2018–21', detail: 'Pennsylvania · The Hill School' },
   { name: 'Geneva', lat: 42.8689, lon: -76.9777, labelDir: [-1, -1], years: '2021–25',
     detail: 'New York · Hobart and William Smith · BA Computer Science, minor in Art History · President, Phi Sigma Kappa · D-III squash' },

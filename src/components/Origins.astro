@@ -1,5 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import { PLACES } from '../data/places';
+import hill from '../assets/logos/hill.png';
+import hws from '../assets/logos/hws.png';
+import polytech from '../assets/logos/polytech.png';
+import kth from '../assets/logos/kth.svg';
+import digital28 from '../assets/logos/28digital.png';
+
+const LOGOS: Record<string, { src: ImageMetadata; alt: string }[]> = {
+  Pottstown: [{ src: hill, alt: 'The Hill School' }],
+  Geneva: [{ src: hws, alt: 'Hobart and William Smith Colleges' }],
+  Nice: [{ src: polytech, alt: 'Polytech Nice-Sophia' }, { src: digital28, alt: '28DIGITAL (EIT)' }],
+  Stockholm: [{ src: kth, alt: 'KTH Royal Institute of Technology' }, { src: digital28, alt: '28DIGITAL (EIT)' }],
+};
 const last = PLACES.length - 1;
 ---
 <section class="origins wrap" id="origins" aria-labelledby="origins-h">
@@ -19,6 +32,11 @@ const last = PLACES.length - 1;
           <button type="button" class="atlas__row" data-i={i} aria-pressed={i === last ? 'true' : 'false'}>
             <span class="n">{String(i + 1).padStart(2, '0')}</span>
             <span><b>{p.name}</b><small>{p.detail}</small></span>
+            {LOGOS[p.name] && (
+              <span class="logos">
+                {LOGOS[p.name].map((l) => <Image src={l.src} alt={l.alt} height={56} loading="lazy" decoding="async" />)}
+              </span>
+            )}
             <span class="yr">{p.years}{p.now && <span class="now">NOW</span>}</span>
           </button>
         </li>
