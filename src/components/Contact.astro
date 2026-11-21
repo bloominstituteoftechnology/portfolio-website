@@ -1,0 +1,50 @@
+---
+import { CONTACT } from '../data/site';
+
+const rows = [
+  { icon: 'i-mail', k: 'Email', v: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: 'i-ph', k: 'Phone', v: CONTACT.phone, href: CONTACT.phoneHref },
+  { icon: 'i-in', k: 'LinkedIn', v: 'in/tytusfelbor', href: CONTACT.linkedin },
+  { icon: 'i-gh', k: 'GitHub', v: 'TFelbor', href: CONTACT.github },
+  { icon: 'i-ss', k: 'Substack', v: '@tytusfelbor', href: CONTACT.substack },
+];
+---
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+  <div class="contact__grid">
+    <div>
+      <p class="label" style="margin-bottom:16px">Get in touch</p>
+      <h2 id="contact-h">Building something?<br /><em>Let's talk.</em></h2>
+      <div class="contact__cta">
+        <a class="btn" href={`mailto:${CONTACT.email}`}><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>Email me</a>
+        <button class="btn btn--ghost" type="button" data-copy={CONTACT.email}>Copy email</button>
+        <span class="copied" data-copied role="status"></span>
+      </div>
+    </div>
+    <ul class="contact__list">
+      {rows.map((r) => (
+        <li><a href={r.href}><svg class="ico" aria-hidden="true"><use href={`#${r.icon}`}></use></svg><span class="k">{r.k}</span><span class="v">{r.v}</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const note = document.querySelector<HTMLElement>('[data-copied]');
+  let timer: number | undefined;
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+    } catch {
+      return;
+    }
+    if (!note) return;
+    note.textContent = 'Copied';
+    note.classList.add('show');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      note.classList.remove('show');
+      note.textContent = '';
+    }, 1600);
+  });
+</script>

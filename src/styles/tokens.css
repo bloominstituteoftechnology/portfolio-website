@@ -1,0 +1,24 @@
+:root {
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+[data-world="home"] {
+  --bg: #F4F3EF; --ink: #121212; --mute: #6B6A66; --line: #DEDCD5; --card: #FBFAF7; --accent: #2B4BEE;
+  --display: "Instrument Serif", serif; --dw: 400; --dtrack: -.01em;
+}
+[data-world="tech"] {
+  --bg: #0A0B0D; --ink: #E7E9EC; --mute: #858B94; --line: #1F2329; --card: #0F1115; --accent: #B8F34A;
+  --display: "JetBrains Mono", monospace; --dw: 500; --dtrack: -.04em;
+}
+[data-world="biz"] {
+  --bg: #F2ECE1; --ink: #1B1714; --mute: #73685C; --line: #DCD2C2; --card: #F8F4EC; --accent: #7A2430;
+  --display: "Newsreader", serif; --dw: 400; --dtrack: -.02em;
+}
+
+/* Technical world: 22px dot grid on the page background */
+[data-world="tech"] body {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

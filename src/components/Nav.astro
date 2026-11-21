@@ -1,0 +1,31 @@
+---
+import { url } from '../data/site';
+
+interface Props { current: 'home' | 'tech' | 'biz' }
+const { current } = Astro.props;
+const links = [
+  { world: 'home', label: 'Home', href: url('/') },
+  { world: 'tech', label: 'Technical', href: url('/technical/') },
+  { world: 'biz', label: 'Business', href: url('/business/') },
+] as const;
+---
+<header class="nav">
+  <a class="nav__name" href={url('/')}>Tytus Felbor</a>
+  <nav class="nav__links" aria-label="Primary">
+    {links.map((l) => (
+      <a href={l.href} aria-current={l.world === current ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <a class="btn" href="#contact" data-scroll-contact>Get in touch</a>
+</header>
+
+<script>
+  // Scroll to the contact block without pushing a history entry or changing the route.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest('a[href="#contact"]');
+    const target = document.getElementById('contact');
+    if (!link || !target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
