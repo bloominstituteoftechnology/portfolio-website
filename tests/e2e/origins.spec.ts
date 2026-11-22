@@ -68,7 +68,7 @@ test('clicking a row turns the globe without errors', async ({ page }) => {
 test('globe canvas is an img and a failed land fetch does not break the page', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.route(/land.*\.(json|png|svg|topojson|geojson)$/i, (r) => r.abort());
+  await page.route(/(land|countries).*\.(json|png|svg|topojson|geojson)$/i, (r) => r.abort());
   await page.route(/globe.*\.(json|png)$/i, (r) => r.abort());
   await page.goto('');
   await expect(page.locator('#globe')).toHaveAttribute('role', 'img');

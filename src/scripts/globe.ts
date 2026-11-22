@@ -1,22 +1,22 @@
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Polygon, MultiPolygon } from 'geojson';
-import landUrl from 'world-atlas/land-110m.json?url';
+import atlasUrl from 'world-atlas/countries-110m.json?url';
 import { vec, rotate, focusAngles, unwrapRing, arc, type Vec3 } from './globe-math';
 import type { Place } from '../data/places';
 
 const D = Math.PI / 180;
 const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-async function landPoints(): Promise<Vec3[]> {
-  const topo = (await (await fetch(landUrl)).json()) as Topology<{ land: GeometryCollection }>;
-  const land = feature(topo, topo.objects.land);
-  const W = 1440, H = 720, c = document.createElement('canvas');
-  c.width = W; c.height = H;
-  const g = c.getContext('2d', { willReadFrequently: true })!;
+/** ISO 3166-1 numeric ids of the countries lived in: Poland, United States, France, Sweden. */
+export const LIVED = new Set(['616', '840', '250', '752']);
+
+type Geo = { geometry: unknown };
+function paint(g: CanvasRenderingContext2D, W: number, H: number, feats: Geo[]) {
+  g.clearRect(0, 0, W, H);
   g.fillStyle = '#000';
   g.beginPath();
-  for (const f of land.features) {
+  for (const f of feats) {
     const geom = f.geometry as Polygon | MultiPolygon;
     const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
     for (const poly of polys) for (const ring of poly) {
@@ -31,14 +31,38 @@ async function landPoints(): Promise<Vec3[]> {
     }
   }
   g.fill('evenodd');
-  const px = g.getImageData(0, 0, W, H).data;
-  const pts: Vec3[] = [];
+  return g.getImageData(0, 0, W, H).data;
+}
+
+type Dot = { v: Vec3; lived: boolean };
+async function landPoints(cities: { lat: number; lon: number }[]): Promise<Dot[]> {
+  const topo = (await (await fetch(atlasUrl)).json()) as Topology<{ land: GeometryCollection; countries: GeometryCollection }>;
+  const land = feature(topo, topo.objects.land).features;
+  // keep only the parts of each country near a city lived in (drops Alaska, Hawaii, French Guiana)
+  const near = (ring: number[][]) => {
+    const [lon, lat] = ring.reduce((a, p) => [a[0]! + p[0]! / ring.length, a[1]! + p[1]! / ring.length], [0, 0]);
+    return cities.some((c) => Math.abs(c.lat - lat!) < 22 && Math.abs(c.lon - lon!) < 30);
+  };
+  const lived = feature(topo, topo.objects.countries).features
+    .filter((f) => LIVED.has(String(f.id)))
+    .map((f) => {
+      const geom = f.geometry as Polygon | MultiPolygon;
+      const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+      return { geometry: { type: 'MultiPolygon', coordinates: polys.filter((poly) => near(poly[0]!)) } as MultiPolygon };
+    });
+  const W = 1440, H = 720, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true })!;
+  const landPx = paint(g, W, H, land);
+  const livedPx = paint(g, W, H, lived);
+  const pts: Dot[] = [];
   const step = 1.25;
   for (let lat = -58; lat <= 82; lat += step) {
     const ls = step / Math.max(0.2, Math.cos(lat * D));
     for (let lon = -180; lon < 180; lon += ls) {
       const x = Math.floor((lon + 180) / 360 * W), y = Math.floor((90 - lat) / 180 * H);
-      if (px[(y * W + x) * 4 + 3]! > 0) pts.push(vec(lat, lon));
+      const k = (y * W + x) * 4 + 3;
+      if (landPx[k]! > 0) pts.push({ v: vec(lat, lon), lived: livedPx[k]! > 0 });
     }
   }
   return pts;
@@ -53,7 +77,7 @@ export async function mountGlobe(
 ): Promise<GlobeHandle> {
   const { onSelect, reducedMotion } = opts;
   const ctx = canvas.getContext('2d')!;
-  const land = await landPoints();
+  const land = await landPoints(places);
   const P = places.map((p) => ({ ...p, v: vec(p.lat, p.lon), s: null as [number, number] | null }));
   const legs = P.slice(1).map((p, i) => arc(P[i]!.v, p.v));
   const grat: Vec3[][] = [];
@@ -69,7 +93,7 @@ export async function mountGlobe(
     const r = canvas.getBoundingClientRect();
     W = canvas.width = Math.max(1, Math.round(r.width * dpr));
     H = canvas.height = Math.max(1, Math.round(r.height * dpr));
-    R = Math.min(W, H) * 0.4; cx = W / 2; cy = H / 2;
+    R = Math.min(W, H) * 0.56; cx = W / 2; cy = H / 2;
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas); resize();
@@ -111,14 +135,17 @@ export async function mountGlobe(
       ctx.stroke();
     }
 
-    ctx.fillStyle = ink;
-    const ds = 1.55 * dpr;
-    for (const v of land) {
-      const r = rot(v);
-      if (r[2] <= 0.02) continue;
-      ctx.globalAlpha = 0.12 + 0.5 * r[2];
-      const s = scr(r);
-      ctx.fillRect(s[0] - ds / 2, s[1] - ds / 2, ds, ds);
+    const ds = 1.7 * dpr, dl = 2.3 * dpr;
+    for (const pass of [false, true]) {
+      ctx.fillStyle = pass ? accent : ink;
+      for (const d of land) {
+        if (d.lived !== pass) continue;
+        const r = rot(d.v);
+        if (r[2] <= 0.02) continue;
+        ctx.globalAlpha = pass ? 0.45 + 0.55 * r[2] : 0.12 + 0.5 * r[2];
+        const s = scr(r), z = pass ? dl : ds;
+        ctx.fillRect(s[0] - z / 2, s[1] - z / 2, z, z);
+      }
     }
     ctx.globalAlpha = 1;
 
