@@ -180,12 +180,12 @@ move changed what I build, who I build it with and how I think about it."
 
 **03 · Beyond the work.** Heading "Leadership, service, sport". Side text: "What four years at Hobart and
 William Smith looked like outside the classroom." Four columns: label, big figure, one line each:
-- Leadership 2022–25: Treasurer, then president. A large faint Phi Sigma Kappa badge sits behind the text.
+- Leadership 2022–25: Treasurer, then president. The Phi Sigma Kappa Greek letters (ΦΣΚ) sit faintly, in colour and fully visible, behind the text.
 - Service Oct 2024: $2,500+. "Raised by the whole chapter for the Boys & Girls Club through our Turkey Trot,
   during my year as president."
 - Philanthropy Spring 2025: Real grants (RCOL 159, *Nonprofit, Philanthropy & Impact*)
 - Sport · Hobart: NCAA D-III squash. "Played for the Hobart squash team in my freshman and senior years."
-  A faint line-drawn squash racket and ball sits behind the text.
+  A faint, semi-realistic squash ball (black, two yellow dots) sits behind the text.
 
 The watermarks are decorative (`aria-hidden`, about 7% opacity, cropped by the column edge).
 
