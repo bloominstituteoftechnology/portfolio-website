@@ -103,23 +103,24 @@ test('rows carry their logos (decorative); Poznań has none; button names stay c
   }
 });
 
-test('logos follow selection and hover', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('');
-  const rows = page.locator('#origins .atlas__row');
-  await rows.nth(0).scrollIntoViewIfNeeded();
-  const op = (i: number) => rows.nth(i).locator('.logos').evaluate((e) => Number(getComputedStyle(e).opacity));
-  // Stockholm is selected on load; Geneva is neither selected nor hovered
-  await expect.poll(() => op(4)).toBeGreaterThan(0.3);
-  await expect.poll(() => op(2)).toBeLessThan(0.1);
-  await rows.nth(2).hover();
-  await expect.poll(() => op(2)).toBeGreaterThan(0.3);
-  await page.mouse.move(2, 2);
-  await expect.poll(() => op(2)).toBeLessThan(0.1);
-  await rows.nth(2).click();
-  await page.mouse.move(2, 2);
-  await expect.poll(() => op(2)).toBeGreaterThan(0.3);
-  await expect.poll(() => op(4)).toBeLessThan(0.1);
+test('logos are always visible and in colour', async ({ page }) => {
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('');
+    const imgs = page.locator('#origins .atlas__row .logos img');
+    await imgs.first().scrollIntoViewIfNeeded();
+    const n = await imgs.count();
+    expect(n).toBe(6);
+    for (let i = 0; i < n; i++) {
+      await expect(imgs.nth(i)).toBeVisible();
+      const s = await imgs.nth(i).evaluate((e) => {
+        const cs = getComputedStyle(e); const ps = getComputedStyle(e.parentElement!);
+        return { f: cs.filter, o: Number(cs.opacity) * Number(ps.opacity) };
+      });
+      expect(s.f).toBe('none');
+      expect(s.o).toBe(1);
+    }
+  }
 });
 
 test('logos do not overflow at 360px', async ({ page }) => {

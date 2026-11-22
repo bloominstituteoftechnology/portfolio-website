@@ -52,27 +52,21 @@
 .atlas__row small { color: var(--mute); font-size: 13.5px; display: block; }
 .atlas__row .yr { font: 500 12px var(--mono); color: var(--mute); text-align: right; }
 .atlas__row .now { display: block; margin-top: 6px; font: 500 10.5px var(--mono); color: var(--accent); border: 1px solid currentColor; padding: 3px 6px; border-radius: 99px; text-align: center; }
-/* school logos: revealed on hover/focus and for the selected row; one muted tone */
+/* school logos: always visible, in full colour */
 .atlas__row .n { grid-column: 1; }
 .atlas__row > span:nth-child(2) { grid-column: 2; min-width: 0; }
-.atlas__row .logos { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 10px; opacity: 0; transform: translateX(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); pointer-events: none; }
+.atlas__row .logos { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 10px; pointer-events: none; }
 .atlas__row .yr { grid-column: 4; }
-.atlas__row .logos img { height: 28px; width: auto; max-width: 104px; object-fit: contain; object-position: right center; filter: grayscale(1); mix-blend-mode: multiply; opacity: .62; transition: filter .3s, opacity .3s; }
-.atlas__row[aria-pressed="true"] .logos { opacity: 1; transform: none; }
-@media (min-width: 901px) {
-  .atlas__row:hover .logos, .atlas__row:focus-visible .logos { opacity: 1; transform: none; }
-  .atlas__row:hover .logos img { filter: none; opacity: .9; }
-}
+.atlas__row .logos img { height: 28px; width: auto; max-width: 104px; object-fit: contain; object-position: right center; }
 @media (max-width: 900px) {
   .atlas__row { grid-template-columns: 30px 1fr auto; }
   .atlas__row .yr { grid-column: 3; grid-row: 1; }
-  .atlas__row .logos { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; margin-top: 4px; display: none; }
-  .atlas__row[aria-pressed="true"] .logos { display: flex; }
+  .atlas__row .logos { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; margin-top: 4px; }
   .atlas, .sec-head { grid-template-columns: 1fr; }
   .sec-head > p { justify-self: start; }
   .atlas__globe { border-right: 0; border-bottom: 1px solid var(--line); min-height: 420px; }
 }
-@media (prefers-reduced-motion: reduce) { .atlas__row, .atlas__row::before, .atlas__row .logos, .atlas__row .logos img { transition: none; } .atlas__row .logos { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .atlas__row, .atlas__row::before { transition: none; } }
 
 /* work doors */
 .doors { margin-top: 112px; }

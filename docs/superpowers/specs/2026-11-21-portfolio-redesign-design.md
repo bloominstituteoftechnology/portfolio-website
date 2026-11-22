@@ -147,14 +147,13 @@ move changed what I build, who I build it with and how I think about it."
 - Right: the timeline list. Clicking a row turns the globe to that city. Clicking a city on the globe
   highlights its row.
   1. Poznań, 2002–18: Poland · where it started
-  2. Pottstown, 2018–21: Pennsylvania · The Hill School
+  2. Pottstown, 2018–21: Pennsylvania · The Hill School · International Prefect · Squash
   3. Geneva, 2021–25: New York · Hobart and William Smith · BA Computer Science, minor in Art History ·
      President, Phi Sigma Kappa · D-III squash
   4. Nice, 2025–26: France · Polytech Nice-Sophia · M.Sc. Robotics, EIT Digital year 1
   5. Stockholm, 2026– (NOW badge): Sweden · KTH · M.Sc. Autonomous Systems · co-founding
-- Logos sit at the right end of each row, hidden until the row is hovered or focused, and always shown for the
-  selected row (on phones: selected row only, in a reserved line, so nothing shifts). Muted: greyscale, reduced
-  opacity, multiply blend. Pottstown: The Hill School. Geneva: Hobart and William Smith Colleges. Nice:
+- Logos sit at the right end of each row (on phones: on a second line), always visible and in full colour.
+  Pottstown: The Hill School. Geneva: Hobart and William Smith Colleges. Nice:
   Polytech Nice-Sophia + 28DIGITAL. Stockholm: KTH + 28DIGITAL. Poznań: none. Credits in the README.
 
 **Globe.** Port `globe.js` from the mockup:
