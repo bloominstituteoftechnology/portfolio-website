@@ -68,19 +68,41 @@ test('beyond the work', async ({ page }) => {
   expect(txt).not.toContain('Triton');
 });
 
-test('beyond watermarks are decorative and unfocusable', async ({ page }) => {
+test('beyond marks are decorative, unfocusable and in the right cards', async ({ page }) => {
   await page.goto('');
-  const lead = page.locator('#beyond article').nth(0).locator('img.mark');
+  const art = (i: number) => page.locator('#beyond article').nth(i);
+  const lead = art(0).locator('.mark');
   await expect(lead).toHaveCount(1);
-  await expect(lead).toHaveAttribute('aria-hidden', 'true');
   await expect(lead).toHaveAttribute('alt', '');
-  const sport = page.locator('#beyond article').nth(3).locator('svg');
-  await expect(sport).toHaveCount(1);
-  await expect(sport).toHaveAttribute('aria-hidden', 'true');
-  for (const el of [lead, sport]) expect(await el.evaluate((e) => (e as HTMLElement & SVGElement).tabIndex)).toBe(-1);
-  await expect(page.locator('#beyond article').nth(1).locator('img, svg')).toHaveCount(0);
-  await expect(page.locator('#beyond article').nth(2).locator('img, svg')).toHaveCount(0);
+  const sport = art(3).locator('.mark');
+  await expect(sport).toHaveCount(2);
+  await expect(art(3).locator('svg.mark--ball')).toHaveCount(1);
+  await expect(art(3).locator('img.mark--ncaa')).toHaveAttribute('alt', '');
+  for (const el of [lead, sport.nth(0), sport.nth(1)]) {
+    await expect(el).toHaveAttribute('aria-hidden', 'true');
+    expect(await el.evaluate((e) => (e as HTMLElement & SVGElement).tabIndex)).toBe(-1);
+  }
+  await expect(art(1).locator('.mark')).toHaveCount(0);
+  await expect(art(2).locator('.mark')).toHaveCount(0);
 });
+
+for (const width of [1280, 820, 360]) {
+  test(`beyond marks never overlap text at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('');
+    await page.locator('#beyond').scrollIntoViewIfNeeded();
+    const bad = await page.locator('#beyond article').evaluateAll((arts) => arts.flatMap((a) => {
+      const texts = [...a.querySelectorAll('.label, b, p')].map((t) => t.getBoundingClientRect());
+      return [...a.querySelectorAll('.mark')].flatMap((m) => {
+        const r = m.getBoundingClientRect(), box = a.getBoundingClientRect();
+        const out = r.left < box.left - 0.5 || r.right > box.right + 0.5;
+        const hit = texts.some((t) => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top);
+        return out || hit || r.width === 0 ? [m.getAttribute('class')] : [];
+      });
+    }));
+    expect(bad).toEqual([]);
+  });
+}
 
 test('nav says Tech and the technical page title starts with Tech', async ({ page }) => {
   await page.goto('');

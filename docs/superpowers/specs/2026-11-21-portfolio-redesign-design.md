@@ -146,7 +146,7 @@ move changed what I build, who I build it with and how I think about it."
   rotate · click a city").
 - Right: the timeline list. Clicking a row turns the globe to that city. Clicking a city on the globe
   highlights its row.
-  1. Poznań, 2002–18: Poland · where it started
+  1. Poznań, 2002–18: Poland · where it all started
   2. Pottstown, 2018–21: Pennsylvania · The Hill School · International Prefect · Squash
   3. Geneva, 2021–25: New York · Hobart and William Smith · BA Computer Science, minor in Art History ·
      President, Phi Sigma Kappa · D-III squash
@@ -180,12 +180,12 @@ move changed what I build, who I build it with and how I think about it."
 
 **03 · Beyond the work.** Heading "Leadership, service, sport". Side text: "What four years at Hobart and
 William Smith looked like outside the classroom." Four columns: label, big figure, one line each:
-- Leadership 2022–25: Treasurer, then president. The Phi Sigma Kappa Greek letters (ΦΣΚ) sit faintly, in colour and fully visible, behind the text.
+- Leadership 2022–25: Treasurer, then president. The Phi Sigma Kappa Greek letters (ΦΣΚ) sit in colour at the right of the label row, never behind text.
 - Service Oct 2024: $2,500+. "Raised by the whole chapter for the Boys & Girls Club through our Turkey Trot,
   during my year as president."
 - Philanthropy Spring 2025: Real grants (RCOL 159, *Nonprofit, Philanthropy & Impact*)
 - Sport · Hobart: NCAA D-III squash. "Played for the Hobart squash team in my freshman and senior years."
-  A faint, semi-realistic squash ball (black, two yellow dots) sits behind the text.
+  A semi-realistic squash ball and the NCAA Division III logo sit in colour at the right of the label row.
 
 The watermarks are decorative (`aria-hidden`, about 7% opacity, cropped by the column edge).
 

@@ -106,13 +106,15 @@ a.door:hover .door__go { transform: rotate(-45deg); }
 .beyond__grid { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
 .beyond__grid article { position: relative; overflow: hidden; padding: 20px 22px 6px 0; border-right: 1px solid var(--line); margin-right: 22px; }
 .beyond__grid article:last-child { border-right: 0; margin-right: 0; }
-.beyond__grid b { display: block; font: var(--dw) 34px/1.05 var(--display); letter-spacing: -.01em; margin: 14px 0 10px; }
+.beyond__grid b { display: block; font: var(--dw) 34px/1.05 var(--display); letter-spacing: -.01em; margin: 6px 0 10px; }
 .beyond__grid p { color: var(--mute); font-size: 14.5px; }
 @media (max-width: 900px) { .beyond__grid { grid-template-columns: 1fr 1fr; } .beyond__grid article:nth-child(2) { border-right: 0; margin-right: 0; } }
 @media (max-width: 560px) { .beyond__grid { grid-template-columns: 1fr; } .beyond__grid article { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; } }
 
-/* watermarks behind two of the columns */
-.beyond__grid article > :not(.mark) { position: relative; z-index: 1; }
-.beyond__grid .mark { position: absolute; z-index: 0; right: -44px; bottom: -34px; width: 220px; height: auto; opacity: .07; pointer-events: none; user-select: none; color: var(--ink); }
-.beyond__grid .mark--psk { width: 150px; right: 22px; bottom: 18px; opacity: .14; }
-.beyond__grid .mark--ball { width: 84px; right: 18px; bottom: 14px; opacity: .2; }
+/* small full-colour marks on the label row, never behind text */
+.beyond__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; }
+.beyond__top .marks { display: flex; align-items: center; gap: 10px; flex: none; }
+.beyond__grid .mark { display: block; height: 39px; width: auto; pointer-events: none; user-select: none; }
+.beyond__grid .mark--psk { height: 30px; }
+.beyond__grid .mark--ball { width: 42px; height: 42px; }
+.beyond__grid .mark--ncaa { height: 45px; }
