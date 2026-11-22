@@ -81,8 +81,8 @@ test('globe canvas is an img and a failed land fetch does not break the page', a
 const LOGOS: Record<number, string[]> = {
   1: ['hill'],
   2: ['hobart'],
-  3: ['polytech', '28digital'],
-  4: ['kth', '28digital'],
+  3: ['28digital', 'polytech'],
+  4: ['28digital', 'kth'],
 };
 
 test('rows carry their logos (decorative); Poznań has none; button names stay clean', async ({ page }) => {

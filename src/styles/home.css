@@ -114,5 +114,5 @@ a.door:hover .door__go { transform: rotate(-45deg); }
 /* watermarks behind two of the columns */
 .beyond__grid article > :not(.mark) { position: relative; z-index: 1; }
 .beyond__grid .mark { position: absolute; z-index: 0; right: -44px; bottom: -34px; width: 220px; height: auto; opacity: .07; pointer-events: none; user-select: none; color: var(--ink); }
-.beyond__grid .mark--psk { filter: grayscale(1); }
+.beyond__grid .mark--psk { opacity: .14; }
 .beyond__grid .mark--racket { width: 150px; right: -18px; bottom: -22px; }
