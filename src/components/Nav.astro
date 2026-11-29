@@ -1,0 +1,34 @@
+---
+import { url } from '../data/site';
+
+interface Props { current: 'home' | 'tech' | 'biz' }
+const { current } = Astro.props;
+const links = [
+  { world: 'home', label: 'Home', href: url('/') },
+  { world: 'tech', label: 'Tech', href: url('/technical/') },
+  { world: 'biz', label: 'Business', href: url('/business/') },
+] as const;
+---
+<header class="nav">
+  <a class="nav__name" href={url('/')} data-morph>Tytus Felbor</a>
+  <nav class="nav__links" aria-label="Primary">
+    {links.map((l) => (
+      <a href={l.href} data-morph aria-current={l.world === current ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <a class="btn" href="#contact" data-scroll-contact><span class="long">Get in touch</span><span class="short">Contact</span></a>
+</header>
+
+<script>
+  // Scroll to the contact block without pushing a history entry or changing the route.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest('a[href="#contact"]');
+    const target = document.getElementById('contact');
+    if (!link || !target) return;
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // preventDefault cancelled the native fragment focus: move focus into the section ourselves.
+    target.querySelector<HTMLElement>('#contact-h')?.focus({ preventScroll: true });
+  });
+</script>

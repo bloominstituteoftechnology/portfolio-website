@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import psk from '../assets/logos/psk.png';
+import ncaa from '../assets/logos/ncaa-d3.svg';
+---
+<section class="beyond wrap" id="beyond" aria-labelledby="beyond-h">
+  <div class="sec-head">
+    <div><p class="label">03 · Beyond the work</p><h2 id="beyond-h">Leadership, service, sport</h2></div>
+    <p>What four years at Hobart and William Smith looked like outside the classroom.</p>
+  </div>
+  <div class="beyond__grid">
+    <article>
+      <div class="beyond__top"><span class="label">Leadership · 2022–25</span><span class="marks"><Image class="mark mark--psk" src={psk} alt="" aria-hidden="true" height={90} loading="lazy" decoding="async" /></span></div><b>Treasurer, then president</b><p>Treasurer for two years, then president for one, in Phi Sigma Kappa.</p></article>
+    <article><div class="beyond__top"><span class="label">Service · Oct 2024</span></div><b>$2,500+</b><p>Raised by the whole chapter for the Boys &amp; Girls Club through our Turkey Trot, during my year as president.</p></article>
+    <article><div class="beyond__top"><span class="label">Philanthropy · Spring 2025</span></div><b>Real grants</b><p>In <i>Nonprofit, Philanthropy &amp; Impact</i>, our class reviewed local nonprofits' applications and decided where real grant money went.</p></article>
+    <article>
+      <div class="beyond__top"><span class="label">Sport · Hobart</span><span class="marks">
+          <svg class="mark mark--ball" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="ball-body" cx="38%" cy="32%" r="72%">
+                <stop offset="0" stop-color="#4a4a4a" /><stop offset=".45" stop-color="#1c1c1c" /><stop offset="1" stop-color="#050505" />
+              </radialGradient>
+              <radialGradient id="ball-dot" cx="40%" cy="35%" r="70%">
+                <stop offset="0" stop-color="#fff27a" /><stop offset="1" stop-color="#e2b400" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="95" rx="30" ry="3.5" fill="#000" opacity=".18" />
+            <circle cx="50" cy="48" r="42" fill="url(#ball-body)" />
+            <path d="M17 54a34 34 0 0 0 24 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" />
+            <ellipse cx="36" cy="28" rx="10" ry="6" fill="#fff" opacity=".12" transform="rotate(-30 36 28)" />
+            <circle cx="58" cy="34" r="4.2" fill="url(#ball-dot)" />
+            <circle cx="70" cy="34" r="4.2" fill="url(#ball-dot)" />
+          </svg>
+        <Image class="mark mark--ncaa" src={ncaa} alt="" aria-hidden="true" height={90} loading="lazy" decoding="async" />
+      </span></div><b>NCAA D-III squash</b><p>Played for the Hobart squash team in my freshman and senior years.</p></article>
+  </div>
+</section>

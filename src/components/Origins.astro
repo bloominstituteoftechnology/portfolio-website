@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { PLACES } from '../data/places';
+import hill from '../assets/logos/hill.png';
+import hobart from '../assets/logos/hobart.png';
+import polytech from '../assets/logos/polytech.png';
+import kth from '../assets/logos/kth.svg';
+import digital28 from '../assets/logos/28digital.png';
+
+const LOGOS: Record<string, { src: ImageMetadata; id: string }[]> = {
+  Pottstown: [{ src: hill, id: 'hill' }],
+  Geneva: [{ src: hobart, id: 'hobart' }],
+  Nice: [{ src: digital28, id: '28digital' }, { src: polytech, id: 'polytech' }],
+  Stockholm: [{ src: digital28, id: '28digital' }, { src: kth, id: 'kth' }],
+};
+const last = PLACES.length - 1;
+---
+<section class="origins wrap" id="origins" aria-labelledby="origins-h">
+  <div class="sec-head">
+    <div><p class="label">01 · Origins</p><h2 id="origins-h">Where the perspective<br />comes from</h2></div>
+    <p>Five cities on two continents. Each move changed what I build, who I build it with and how I think about it.</p>
+  </div>
+  <div class="atlas" data-origins>
+    <div class="atlas__globe">
+      <canvas id="globe" role="img" aria-label="Interactive globe of the five cities. Drag to rotate; click a city to focus it. The list beside it does the same."></canvas>
+      <p class="atlas__stats label"><span><b>5</b> cities</span><span><b>4</b> countries</span><span><b>4</b> languages</span><span class="sr-only">Spoken: English, Polish, Spanish, French</span></p>
+      <span class="atlas__hint label"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5 6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2" /></svg>Drag to rotate · click a city</span>
+    </div>
+    <ol class="atlas__list">
+      {PLACES.map((p, i) => (
+        <li>
+          <button type="button" class="atlas__row" data-i={i} aria-pressed={i === last ? 'true' : 'false'}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <span><b>{p.name}</b><small>{p.detail}</small></span>
+            {LOGOS[p.name] && (
+              <span class="logos">
+                {LOGOS[p.name].map((l) => <Image src={l.src} alt="" aria-hidden="true" data-logo={l.id} height={56} loading="lazy" decoding="async" />)}
+              </span>
+            )}
+            <span class="yr">{p.years}{p.now && <span class="now">NOW</span>}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <script>
+    import { PLACES } from '../data/places';
+    const root = document.querySelector<HTMLElement>('[data-origins]')!;
+    const canvas = root.querySelector<HTMLCanvasElement>('#globe')!;
+    const rows = [...root.querySelectorAll<HTMLButtonElement>('.atlas__row')];
+    const mark = (i: number) => rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === i)));
+    let globe: { select(i: number): void } | null = null;
+    let pending: number | null = null;
+    rows.forEach((r, i) => r.addEventListener('click', () => { mark(i); if (globe) globe.select(i); else pending = i; }));
+
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const load = async () => {
+      try {
+        const { mountGlobe } = await import('../scripts/globe');
+        globe = await mountGlobe(canvas, PLACES, { onSelect: mark, reducedMotion });
+        if (pending !== null) globe.select(pending);
+      } catch (err) {
+        console.warn('Globe unavailable; the timeline list still works.', err);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); void load(); }
+      }, { rootMargin: '300px' });
+      io.observe(canvas);
+    } else void load();
+  </script>
+</section>

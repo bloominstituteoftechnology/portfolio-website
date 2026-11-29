@@ -3,7 +3,6 @@ node_modules/
 npm-debug.log
 yarn-error.log
 yarn-debug.log
-package-lock.json
 yarn.lock
 
 # Build and distribution directories
@@ -71,3 +70,9 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+.superpowers/
+
+# Astro / test output
+.astro/
+test-results/
+playwright-report/
