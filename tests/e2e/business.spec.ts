@@ -50,7 +50,7 @@ test.describe('business page', () => {
   test('current venture card', async ({ page }) => {
     const v = page.locator('.venture');
     await expect(v.getByRole('heading', { name: 'In the works' })).toBeVisible();
-    await expect(v).toContainText("Co-founding a sports-broadcasting startup. Name and details when it's ready.");
+    await expect(v).toContainText("Something new, still taking shape. We're working out the idea now; next comes hard stress-testing and validating our assumptions. Details once that's done.");
     await expect(v).toContainText('Current venture · Stockholm');
     const soon = v.locator('.soon');
     await expect(soon).toHaveText('Link coming soon');

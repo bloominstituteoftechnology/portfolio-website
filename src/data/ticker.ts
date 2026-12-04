@@ -16,6 +16,6 @@ export const TICKER: { tech: TickerEntry[]; business: TickerEntry[] } = {
     ['IMPACT', '$2,500 for the Boys & Girls Club.'],
     ['BUSINESS', '28DIGITAL / EIT Digital VIP.'],
     ['IMPACT', 'Grant-making with real money.'],
-    ['BUSINESS', 'A sports-broadcast startup.'],
+    ['BUSINESS', 'Something new, in validation.'],
   ],
 };
